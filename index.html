@@ -1,160 +1,395 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Elegant Printing | Offset and Digital Press, Dhaka</title>
-<meta name="description" content="Brochures, flyers, catalogues, stationery and packaging printed in Dhaka.">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#14213d;--paper:#f3f5f8;--line:#d5dbe6;--yellow:#ffd100;--pink:#c2005f;--cyan:#00a6e0}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{font:16px/1.55 "Hind Siliguri",system-ui,sans-serif;background:var(--paper);color:var(--ink);padding-bottom:calc(70px + env(safe-area-inset-bottom))}
-h1,h2,h3,.brand,.big{font-family:"Bricolage Grotesque",sans-serif;line-height:1.05}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1080px;margin:auto;padding:0 18px}
-header{position:sticky;top:0;z-index:5;background:#fff;border-top:5px solid var(--cyan);border-bottom:1px solid var(--ink)}
-header .wrap{display:flex;justify-content:space-between;align-items:center;height:62px}
-.brand{font-weight:800;font-size:20px}
-.btn{display:inline-block;border:2px solid var(--ink);border-radius:8px;padding:11px 18px;font:700 15px "Hind Siliguri",sans-serif;background:var(--ink);color:#fff;cursor:pointer;text-align:center}
-.light{background:#fff;color:var(--ink)}
-.wa{background:#15803d;border-color:#15803d}
-.hero{background:var(--yellow);padding:52px 0}
-h1{font-size:clamp(40px,10vw,78px);letter-spacing:-.03em;margin-bottom:16px}
-.hero p{max-width:520px;font-size:18px;margin-bottom:22px}
-.row{display:flex;flex-wrap:wrap;gap:10px}
-section{padding:58px 0}
-h2{font-size:clamp(30px,7vw,44px);margin-bottom:22px}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-.card{background:#fff;border:1px solid var(--ink);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:8px;border-top:8px solid var(--cyan)}
-.card:nth-child(3n+2){border-top-color:var(--pink)}
-.card:nth-child(3n){border-top-color:var(--yellow)}
-.card .btn{margin-top:auto}
-label{display:block;font-weight:700;font-size:14px}
-input,select,textarea{width:100%;margin-top:5px;padding:12px;border:1.5px solid var(--line);border-radius:8px;font:16px "Hind Siliguri",sans-serif;background:#fff;color:var(--ink)}
-.calc{display:grid;gap:18px}
-.fields{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));align-content:start}
-.total{background:var(--ink);color:#fff;border-radius:10px;border-top:8px solid var(--yellow);padding:22px;align-self:start}
-.big{font-size:46px;font-weight:800}
-.total .btn{width:100%;margin-top:10px}
-.dark{background:var(--ink);color:#fff}
-.dark .grid div{border-top:4px solid var(--cyan);padding-top:12px}
-.wide{grid-column:1/-1}
-footer{padding:28px 0;border-top:1px solid var(--ink)}
-.bar{position:fixed;bottom:0;left:0;right:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid var(--ink);padding-bottom:env(safe-area-inset-bottom)}
-.bar a{text-align:center;padding:18px 0;font-weight:700}
-:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
-@media(min-width:860px){.calc{grid-template-columns:1.6fr 1fr}.bar{display:none}body{padding:0}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101820">
+  <meta name="description" content="Premium commercial offset and digital printing in Dhaka. Brochures, flyers, catalogues, business stationery and custom packaging.">
+  <title>Elegant Printing | Premium Print Studio, Dhaka</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink:#101820; --ink-soft:#24313d; --paper:#f7f6f2; --white:#fff;
+      --muted:#68737d; --line:#e5e4de; --gold:#c18a42; --gold-light:#f4eadb;
+      --green:#16834a; --radius:20px; --shadow:0 18px 50px rgba(16,24,32,.08);
+      --header:76px; --safe:env(safe-area-inset-bottom,0px);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:92px}
+    body{font-family:"DM Sans",sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;padding-bottom:calc(70px + var(--safe))}
+    a{color:inherit;text-decoration:none}
+    button,input,select,textarea{font:inherit}
+    button{cursor:pointer}
+    .container{width:min(1160px,100% - 40px);margin:auto}
+    .topline{height:4px;background:linear-gradient(90deg,#00a6c7 0 25%,#d52b78 25% 50%,#f0c33b 50% 75%,#18212a 75%)}
+    header{height:var(--header);position:sticky;top:0;z-index:30;background:rgba(247,246,242,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    .nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;min-width:0}
+    .brand-mark{width:44px;height:44px;border-radius:14px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:Manrope,sans-serif;font-size:17px;font-weight:800;letter-spacing:-1px;position:relative;overflow:hidden}
+    .brand-mark:after{content:"";position:absolute;bottom:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,#00a6c7 0 33%,#d52b78 33% 66%,#f0c33b 66%)}
+    .brand-name{font:800 16px/1.15 Manrope,sans-serif;letter-spacing:-.5px}
+    .brand-sub{font-size:10px;color:var(--muted);font-weight:700;letter-spacing:1.15px;text-transform:uppercase;margin-top:4px}
+    .nav-links{display:flex;gap:28px;align-items:center;font-size:13px;font-weight:700;color:#46515b}
+    .nav-links a:hover{color:var(--gold)}
+    .nav-actions{display:flex;gap:9px;align-items:center}
+    .btn{min-height:48px;padding:12px 19px;border:1px solid transparent;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:13px;transition:.18s ease}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-dark{background:var(--ink);color:#fff}
+    .btn-gold{background:var(--gold);color:#fff}
+    .btn-green{background:var(--green);color:#fff}
+    .btn-outline{background:#fff;border-color:var(--line);color:var(--ink)}
+    .btn-block{width:100%}
+    .hero{padding:76px 0 70px;position:relative;overflow:hidden;background:radial-gradient(circle at 88% 15%,rgba(193,138,66,.16),transparent 30%),radial-gradient(circle at 0 100%,rgba(0,166,199,.08),transparent 32%),var(--paper)}
+    .hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:54px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:#9a682a;font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:18px}
+    .eyebrow:before{content:"";width:25px;height:1px;background:var(--gold)}
+    h1,h2,h3{font-family:Manrope,sans-serif}
+    h1{font-size:clamp(42px,5.4vw,70px);line-height:1.04;letter-spacing:-3.2px;max-width:700px}
+    h1 em{font-style:normal;color:var(--gold)}
+    .hero-copy{font-size:16px;color:var(--muted);max-width:550px;margin:22px 0 28px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:11px}
+    .hero-note{display:flex;align-items:center;gap:10px;margin-top:28px;color:var(--muted);font-size:12px;font-weight:600}
+    .hero-note strong{color:var(--ink)}
+    .hero-card{background:var(--ink);color:#fff;border-radius:26px;padding:28px;box-shadow:0 30px 65px rgba(16,24,32,.18);position:relative}
+    .hero-card:before{content:"";position:absolute;inset:12px;border:1px solid rgba(255,255,255,.12);border-radius:18px;pointer-events:none}
+    .hero-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:28px;position:relative}
+    .micro{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:#c8cbd0;font-weight:800}
+    .hero-card h3{font-size:21px;margin-top:7px;letter-spacing:-.6px}
+    .cmyk{display:flex;gap:4px}
+    .cmyk span{width:22px;height:22px;border-radius:7px;font-size:9px;font-weight:900;display:grid;place-items:center;color:#111}
+    .cmyk span:nth-child(1){background:#00b5d8}.cmyk span:nth-child(2){background:#e33b83;color:white}.cmyk span:nth-child(3){background:#f4ca45}.cmyk span:nth-child(4){background:#87909a;color:white}
+    .spec{display:flex;justify-content:space-between;gap:14px;padding:14px 0;border-top:1px solid rgba(255,255,255,.12);font-size:12px}
+    .spec span{color:#aeb6bf}.spec strong{text-align:right}
+    .hero-stat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px}
+    .hero-stat div{background:rgba(255,255,255,.07);padding:13px 10px;border-radius:12px;text-align:center}
+    .hero-stat strong{display:block;font:800 17px Manrope}.hero-stat span{font-size:10px;color:#b8c0c8}
+    section{padding:76px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}
+    .section-head h2{font-size:clamp(30px,4vw,43px);letter-spacing:-1.8px;line-height:1.1}
+    .section-head p{max-width:470px;color:var(--muted);font-size:14px}
+    .products-section{background:#fff}
+    .filters{display:flex;gap:8px;overflow:auto;padding:2px 0 16px;scrollbar-width:none}
+    .filters::-webkit-scrollbar{display:none}
+    .filter{white-space:nowrap;border:1px solid var(--line);background:#fff;color:#69737c;border-radius:999px;padding:10px 17px;font-size:12px;font-weight:800}
+    .filter.active{background:var(--ink);border-color:var(--ink);color:#fff}
+    .product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+    .product{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;transition:.2s;display:flex;flex-direction:column}
+    .product:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+    .product-art{height:158px;display:grid;place-items:center;position:relative;background:linear-gradient(135deg,#f2eee6,#e6e0d5)}
+    .product-art:after{content:"";position:absolute;width:116px;height:116px;border:1px solid rgba(16,24,32,.12);border-radius:50%}
+    .product-art .symbol{font:800 44px Manrope;color:rgba(16,24,32,.82);z-index:1;letter-spacing:-3px}
+    .product-tag{position:absolute;top:13px;left:13px;background:rgba(16,24,32,.88);color:#fff;border-radius:99px;padding:5px 10px;font-size:9px;font-weight:800;letter-spacing:.8px;text-transform:uppercase}
+    .product-body{padding:19px;display:flex;flex-direction:column;flex:1}
+    .product h3{font-size:17px;letter-spacing:-.4px;margin-bottom:7px}
+    .product p{font-size:12px;color:var(--muted);min-height:58px}
+    .pills{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+    .pills span{font-size:10px;font-weight:700;color:#59636c;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:4px 7px}
+    .product-bottom{border-top:1px solid var(--line);padding-top:13px;margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .starting{font-size:10px;color:var(--muted);display:block}.price{font:800 17px Manrope}
+    .product-bottom .btn{min-height:39px;padding:8px 12px;font-size:11px}
+    .estimator-section{background:#f1f0eb}
+    .est-layout{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:start}
+    .est-panel,.quote-card{border-radius:20px;background:#fff;border:1px solid var(--line);padding:25px}
+    .est-panel{display:grid;gap:23px}
+    .field label,.group-title{display:block;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#66717b;margin-bottom:10px}
+    select,input,textarea{width:100%;border:1px solid #deded8;background:#fbfbf9;border-radius:10px;padding:13px 14px;color:var(--ink);font-size:14px;outline:none}
+    select:focus,input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(193,138,66,.12)}
+    .option-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .option{min-height:55px;border:1px solid var(--line);background:#fff;border-radius:11px;padding:9px 5px;color:var(--ink);font-size:12px;font-weight:800}
+    .option small{display:block;font-size:9px;color:var(--muted);font-weight:600;margin-top:3px}
+    .option.active{background:var(--ink);border-color:var(--ink);color:#fff}
+    .option.active small{color:#e6c38e}
+    .quote-card{background:var(--ink);color:#fff;position:sticky;top:96px;padding:26px}
+    .quote-label{font-size:10px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#e5bd81}
+    .quote-total{font:800 clamp(35px,4vw,48px) Manrope;letter-spacing:-2px;margin:7px 0 0}
+    .quote-unit{font-size:12px;color:#a8dce4}
+    .quote-lines{list-style:none;margin:20px 0;padding:15px 0;border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14)}
+    .quote-lines li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:12px}
+    .quote-lines span{color:#aeb7c0}.quote-lines strong{text-align:right}
+    .quote-actions{display:grid;gap:9px}
+    .quote-disclaimer{font-size:10px;color:#9da7b0;margin-top:14px}
+    .guide-section{background:#fff}
+    .guide-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+    .guide-card{padding:20px;border:1px solid var(--line);border-radius:16px;background:#fff}
+    .guide-no{font:800 12px Manrope;color:var(--gold);margin-bottom:22px}
+    .guide-card h3{font-size:15px;margin-bottom:7px}.guide-card p{font-size:12px;color:var(--muted)}
+    .contact-section{background:#f1f0eb}
+    .contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:20px}
+    .contact-card,.form-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:25px}
+    .contact-card h3,.form-card h3{font-size:20px;margin-bottom:13px}
+    .contact-item{padding:14px 0;border-bottom:1px solid var(--line);font-size:13px}
+    .contact-item:last-child{border:0}.contact-item strong{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.7px;margin-bottom:3px}.contact-item span,.contact-item a{color:var(--muted)}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+    .field.full{grid-column:1/-1}.field textarea{resize:vertical;min-height:110px}
+    .form-actions{display:flex;gap:9px;margin-top:15px}.form-actions>*{flex:1}
+    footer{background:var(--ink);color:#aeb7c0;padding:28px 0;font-size:11px}
+    .footer-inner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .mobile-nav{display:none}
+    .toast{position:fixed;left:50%;bottom:calc(84px + var(--safe));transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.2s;z-index:80;max-width:calc(100% - 30px);text-align:center}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:900px){.nav-links{display:none}.hero-grid{grid-template-columns:1fr;gap:32px}.hero{padding:55px 0}.hero-card{max-width:620px}.product-grid{grid-template-columns:repeat(2,1fr)}.est-layout{grid-template-columns:1fr}.quote-card{position:static}.guide-grid{grid-template-columns:repeat(2,1fr)}.contact-grid{grid-template-columns:1fr}}
+    @media(max-width:600px){
+      body{padding-bottom:calc(72px + var(--safe))}.container{width:min(100% - 30px,1160px)}
+      header{height:66px}.brand-mark{width:40px;height:40px}.brand-name{font-size:14px}.brand-sub{font-size:9px}
+      .nav-actions .btn{min-height:40px;padding:8px 11px;font-size:11px}
+      .hero{padding:43px 0 48px}h1{font-size:43px;letter-spacing:-2px}.hero-copy{font-size:14px}
+      .hero-card{padding:22px}.hero-card h3{font-size:18px}.hero-stat strong{font-size:14px}
+      section{padding:55px 0}.section-head{display:block}.section-head p{margin-top:10px}
+      .product-grid{grid-template-columns:1fr;gap:12px}.product-art{height:135px}.product p{min-height:0}
+      .est-panel,.quote-card,.contact-card,.form-card{padding:18px}.option-grid{grid-template-columns:repeat(2,1fr)}
+      .guide-grid{grid-template-columns:1fr 1fr}.guide-card{padding:15px}.guide-no{margin-bottom:14px}
+      .form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.form-actions{flex-direction:column}
+      .mobile-nav{position:fixed;bottom:0;left:0;right:0;z-index:50;display:grid;grid-template-columns:repeat(4,1fr);padding:7px 6px calc(7px + var(--safe));background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+      .mobile-nav a{text-align:center;font-size:10px;font-weight:800;color:#64707a;padding:7px 0}
+      .mobile-nav a span{display:block;font-size:17px;margin-bottom:1px}
+      .footer-inner{display:block}.footer-inner span{display:block;margin:5px 0}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+  </style>
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="#top">Elegant Printing</a><a class="btn wa" id="wa-top" target="_blank">WhatsApp</a></div></header>
+  <div class="topline"></div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Elegant Printing home">
+        <div class="brand-mark">EP</div>
+        <div><div class="brand-name" id="brand-name">Elegant Printing</div><div class="brand-sub">Print with distinction</div></div>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#products">Products</a><a href="#estimator">Price estimator</a><a href="#guide">Print guide</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-outline" id="call-link" href="tel:+8801700000000">Call us</a>
+        <a class="btn btn-green" id="top-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </header>
 
-<div class="hero" id="top"><div class="wrap">
-<h1>Brochures, flyers &amp; boxes, printed sharp.</h1>
-<p>Offset and digital printing in Dhaka. See an estimated price in taka before you order.</p>
-<div class="row"><a class="btn" href="#price">Check price</a><a class="btn light" href="#order">Request a quote</a></div>
-</div></div>
+  <main>
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Commercial printing studio · Dhaka</div>
+          <h1>Make every print <em>impossible</em> to ignore.</h1>
+          <p class="hero-copy">Premium brochures, campaign flyers, corporate stationery and custom packaging—beautifully produced with dependable offset and digital printing.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#estimator">Calculate a print estimate ↗</a>
+            <a class="btn btn-outline" href="#contact">Request a quotation</a>
+          </div>
+          <div class="hero-note"><strong>Designed for business.</strong><span>From a short run to high-volume production.</span></div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-head"><div><div class="micro">The print studio standard</div><h3>Precision in every impression.</h3></div><div class="cmyk"><span>C</span><span>M</span><span>Y</span><span>K</span></div></div>
+          <div class="spec"><span>Popular brochure</span><strong>A4 Tri-fold · 170 GSM</strong></div>
+          <div class="spec"><span>Promotional flyers</span><strong>A5 · Full-colour CMYK</strong></div>
+          <div class="spec"><span>Premium finishes</span><strong>Matte · Gloss · Spot UV · Foil</strong></div>
+          <div class="spec"><span>Artwork formats</span><strong>AI · Press PDF · PSD · CDR</strong></div>
+          <div class="hero-stat"><div><strong>4-Colour</strong><span>Offset press</span></div><div><strong>Digital</strong><span>Short-run jobs</span></div><div><strong>Custom</strong><span>Finishing options</span></div></div>
+        </div>
+      </div>
+    </section>
 
-<section id="products"><div class="wrap"><h2>What we print</h2><div class="grid" id="cards"></div></div></section>
+    <section class="products-section" id="products">
+      <div class="container">
+        <div class="section-head"><div><div class="eyebrow">Our capabilities</div><h2>Print products, thoughtfully made.</h2></div><p>Explore popular print solutions. Select a product to load its details into the estimator.</p></div>
+        <div class="filters" id="filters" aria-label="Filter products">
+          <button class="filter active" data-filter="All">All products</button><button class="filter" data-filter="Brochures">Brochures</button><button class="filter" data-filter="Flyers">Flyers</button><button class="filter" data-filter="Corporate">Corporate</button><button class="filter" data-filter="Packaging">Packaging</button>
+        </div>
+        <div class="product-grid" id="product-grid"></div>
+      </div>
+    </section>
 
-<section id="price" style="background:#fff"><div class="wrap"><h2>Price estimator</h2>
-<div class="calc">
-<div class="fields" id="fields"></div>
-<div class="total" aria-live="polite">
-<div id="method"></div><div class="big" id="total"></div><div id="unit"></div>
-<button class="btn wa" onclick="sendEstimate()">Send on WhatsApp</button>
-<button class="btn light" onclick="fillForm()">Add to quote form</button>
-<p style="font-size:13px;margin-top:10px">Estimate only. We confirm paper rate, die and delivery in the final quote.</p>
-</div></div></div></section>
+    <section class="estimator-section" id="estimator">
+      <div class="container">
+        <div class="section-head"><div><div class="eyebrow">Plan your print run</div><h2>Instant price estimator.</h2></div><p>Choose your specifications to see an indicative BDT estimate. Final pricing is confirmed after artwork and production review.</p></div>
+        <div class="est-layout">
+          <div class="est-panel">
+            <div class="field"><label for="est-product">01 · Select product</label><select id="est-product"></select></div>
+            <div><div class="group-title">02 · Quantity</div><div class="option-grid" id="qty-options"></div></div>
+            <div><div class="group-title">03 · Paper stock</div><div class="option-grid" id="paper-options"></div></div>
+            <div><div class="group-title">04 · Print sides</div><div class="option-grid" id="side-options"></div></div>
+            <div><div class="group-title">05 · Finishing</div><div class="option-grid" id="finish-options"></div></div>
+            <div><div class="group-title">06 · Turnaround</div><div class="option-grid" id="speed-options"></div></div>
+          </div>
+          <aside class="quote-card" aria-live="polite">
+            <div class="quote-label" id="method-label">4-colour offset press</div>
+            <div class="quote-total" id="total">৳0</div><div class="quote-unit" id="unit">৳0.00 per piece</div>
+            <ul class="quote-lines"><li><span>Product</span><strong id="sum-product">—</strong></li><li><span>Quantity</span><strong id="sum-qty">—</strong></li><li><span>Paper</span><strong id="sum-paper">—</strong></li><li><span>Print & finish</span><strong id="sum-finish">—</strong></li><li><span>Turnaround</span><strong id="sum-speed">—</strong></li></ul>
+            <div class="quote-actions"><button class="btn btn-green btn-block" id="send-estimate">Send estimate on WhatsApp</button><button class="btn btn-outline btn-block" id="copy-to-form">Request official quotation</button></div>
+            <p class="quote-disclaimer">Indicative estimate only. Paper market rates, die charges, artwork, taxes and delivery may affect the final quotation.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
 
-<section class="dark"><div class="wrap"><h2>Before you send files</h2><div class="grid">
-<div><h3>Colour</h3><p>Use CMYK at 300 DPI.</p></div>
-<div><h3>Bleed</h3><p>Add 3 mm on every side and outline your fonts.</p></div>
-<div><h3>Formats</h3><p>AI, press PDF, PSD or CDR.</p></div>
-<div><h3>Finishes</h3><p>Matte, gloss, Spot UV and foil.</p></div>
-</div></div></section>
+    <section class="guide-section" id="guide">
+      <div class="container">
+        <div class="section-head"><div><div class="eyebrow">Pre-press essentials</div><h2>Good files make great prints.</h2></div><p>Use this quick checklist before sending your artwork to the production team.</p></div>
+        <div class="guide-grid">
+          <article class="guide-card"><div class="guide-no">01 / COLOUR</div><h3>CMYK artwork</h3><p>Prepare files in CMYK colour mode. Screen colours can differ from the final printed result.</p></article>
+          <article class="guide-card"><div class="guide-no">02 / RESOLUTION</div><h3>300 DPI</h3><p>Use high-resolution images at the final print size for clean, sharp reproduction.</p></article>
+          <article class="guide-card"><div class="guide-no">03 / BLEED</div><h3>3 mm bleed</h3><p>Extend backgrounds beyond trim edges and keep important text inside the safe area.</p></article>
+          <article class="guide-card"><div class="guide-no">04 / FILES</div><h3>Press-ready PDF</h3><p>Send a print-ready PDF, AI, PSD or CDR file. Outline fonts or package linked assets.</p></article>
+        </div>
+      </div>
+    </section>
 
-<section id="order"><div class="wrap"><h2>Request a quote</h2>
-<form class="fields" id="form">
-<label>Your name<input name="name" required></label>
-<label>Company (optional)<input name="company"></label>
-<label>Phone<input name="phone" type="tel" required></label>
-<label>Artwork<select name="art"><option>Ready to print</option><option>Need design help</option><option>Reprint from sample</option></select></label>
-<label class="wide">Job details<textarea name="specs" rows="7" required></textarea></label>
-<button class="btn wa wide">Send quote request on WhatsApp</button>
-</form></div></section>
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="section-head"><div><div class="eyebrow">Let's make it happen</div><h2>Tell us what you need.</h2></div><p>Share your print specifications. Your request will open in WhatsApp for you to review and send.</p></div>
+        <div class="contact-grid">
+          <div class="contact-card"><h3>Elegant Printing</h3>
+            <div class="contact-item"><strong>Visit our office</strong><span id="address">142 Arambagh, Motijheel Commercial Area, Dhaka 1000, Bangladesh</span></div>
+            <div class="contact-item"><strong>Call / WhatsApp</strong><a id="phone-display" href="tel:+8801700000000">+880 1700-000000</a></div>
+            <div class="contact-item"><strong>Email</strong><a id="email-display" href="mailto:orders@elegantprintingbd.com">orders@elegantprintingbd.com</a></div>
+            <div class="contact-item"><strong>Business hours</strong><span>Saturday–Thursday · 9:30 AM–8:00 PM</span></div>
+          </div>
+          <form class="form-card" id="quote-form">
+            <h3>Request a print quotation</h3>
+            <div class="form-grid">
+              <div class="field"><label for="name">Your name *</label><input id="name" name="name" autocomplete="name" required></div>
+              <div class="field"><label for="company">Company / brand</label><input id="company" name="company" autocomplete="organization"></div>
+              <div class="field"><label for="phone">Your phone *</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
+              <div class="field"><label for="artwork">Artwork status</label><select id="artwork" name="artwork"><option>Ready to print</option><option>Need design assistance</option><option>Reprint from sample</option></select></div>
+              <div class="field full"><label for="specs">Job specifications *</label><textarea id="specs" name="specs" placeholder="Product, size, quantity, paper GSM, print sides, finishing and required delivery date..." required></textarea></div>
+            </div>
+            <div class="form-actions"><button class="btn btn-dark" type="submit">Send quote request ↗</button><button class="btn btn-outline" type="button" id="clear-form">Clear form</button></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
 
-<section id="contact" style="background:#fff"><div class="wrap"><h2>Visit or call</h2>
-<p>142 Arambagh, Motijheel Commercial Area, Dhaka 1000<br>
-Phone: <a id="phone"></a><br>
-Email: <a href="mailto:orders@elegantprintingbd.com">orders@elegantprintingbd.com</a><br>
-Saturday to Thursday, 9:30 AM to 8:00 PM<br>
-VAT invoice, bank, bKash and Nagad</p></div></section>
+  <footer><div class="container footer-inner"><span>© <span id="year"></span> <strong style="color:#fff">Elegant Printing</strong>. All rights reserved.</span><span>Brochures · Flyers · Corporate Print · Custom Packaging</span></div></footer>
+  <nav class="mobile-nav" aria-label="Quick navigation"><a href="#products"><span>▤</span>Products</a><a href="#estimator"><span>◈</span>Price</a><a href="#guide"><span>✧</span>Guide</a><a href="#contact"><span>✆</span>Contact</a></nav>
+  <div class="toast" id="toast" role="status"></div>
 
-<footer><div class="wrap">© Elegant Printing, Dhaka</div></footer>
-<nav class="bar"><a href="#products">Products</a><a href="#price">Price</a><a href="#order">Order</a><a href="#contact">Contact</a></nav>
+  <script>
+    /* ===================== BUSINESS SETTINGS =====================
+       Replace these sample details with the actual business details.
+       WhatsApp must be country code + number, digits only (no + or spaces).
+    */
+    const CONFIG = {
+      name: "Elegant Printing",
+      whatsapp: "8801700000000",
+      phone: "+880 1700-000000",
+      email: "orders@elegantprintingbd.com",
+      address: "142 Arambagh, Motijheel Commercial Area, Dhaka 1000, Bangladesh"
+    };
 
-<script>
-// EDIT YOUR REAL NUMBER HERE (880..., no +)
-const WA = "8801700000000";
+    const PRODUCTS = [
+      {id:"brochure_trifold",name:"A4 Tri-fold Brochure",category:"Brochures",desc:"Six-panel promotional brochures with crisp folds and full-colour printing.",tags:["A4","170 GSM","6 panels"],price:"From ৳4.80 / pc",symbol:"A4"},
+      {id:"brochure_bifold",name:"A4 Bi-fold Brochure",category:"Brochures",desc:"Four-panel brochures for company introductions, services and product information.",tags:["A4","150–170 GSM","4 panels"],price:"Custom estimate",symbol:"A4"},
+      {id:"flyer_a5",name:"A5 Promotional Flyer",category:"Flyers",desc:"Cost-effective campaign leaflets for launches, offers, retail and events.",tags:["A5","120–150 GSM","Bulk runs"],price:"From ৳1.90 / pc",symbol:"A5"},
+      {id:"flyer_a4",name:"A4 Flyer & Menu",category:"Flyers",desc:"Versatile menus, handbills, product sheets and promotional posters.",tags:["A4","150–300 GSM","Single / double"],price:"From ৳3.40 / pc",symbol:"A4"},
+      {id:"catalogue_8p",name:"8-page Catalogue",category:"Brochures",desc:"A polished company profile or product catalogue with premium cover options.",tags:["8 pages","A4","Laminated cover"],price:"From ৳38 / pc",symbol:"8P"},
+      {id:"biz_card",name:"Business Cards",category:"Corporate",desc:"Professional business cards with matte, gloss, Spot UV and foil options.",tags:["350 GSM","Matte","Spot UV"],price:"From ৳1,450 / 500",symbol:"BC"},
+      {id:"carton_box",name:"Custom Mono Carton",category:"Packaging",desc:"Die-cut and pasted folding cartons for retail, cosmetics and product packaging.",tags:["300–350 GSM","Die-cut","Custom size"],price:"From ৳14 / pc",symbol:"BOX"}
+    ];
 
-// id: [name, setup cost, unit cost, description, starting price]
-const P = {
- tri:["Tri-fold brochure (A4)",2800,3.7,"Six panels with scored folds.","৳4.80 / pc"],
- bi:["Bi-fold brochure (A4)",2600,3.4,"Four panels, full colour.","Use estimator"],
- a5:["Flyer (A5)",1800,1.45,"Handouts for launches and offers.","৳1.90 / pc"],
- a4:["Flyer or menu (A4)",2200,2.65,"Menus and spec sheets.","৳3.40 / pc"],
- cat:["Catalogue (8 pages, A4)",5500,24,"Company profiles with thick covers.","৳38 / pc"],
- card:["Business cards",900,1.8,"Heavy stock, matte or Spot UV.","৳1,450 / 500"],
- box:["Mono carton box",4800,9.5,"Die-cut and pasted packaging.","৳14 / pc"]
-};
-const O = {
- qty:["Quantity",[[250,1],[500,1],[1000,1],[2000,.9],[5000,.8],[10000,.72]]],
- paper:["Paper",[["120 GSM",1],["150 GSM",1.1],["170 GSM",1.22],["300 GSM",1.45],["350 GSM",1.65]]],
- sides:["Print sides",[["Single side",1],["Both sides",1.32]]],
- finish:["Finish",[["Trim and fold only",1],["Matte lamination",1.15],["Gloss lamination",1.12],["Matte + Spot UV",1.35]]],
- speed:["Delivery",[["Standard, 3–4 working days",1],["Express, 24–48 hours (+25%)",1.25]]]
-};
-const start = {qty:2, paper:2, sides:1, finish:1, speed:0};
-const $ = id => document.getElementById(id);
-let summary = "";
+    const PRICE = {
+      brochure_trifold:{label:"A4 Tri-fold Brochure",setup:2800,unit:3.70},
+      brochure_bifold:{label:"A4 Bi-fold Brochure",setup:2600,unit:3.40},
+      flyer_a5:{label:"A5 Promotional Flyer",setup:1800,unit:1.45},
+      flyer_a4:{label:"A4 Flyer / Menu",setup:2200,unit:2.65},
+      catalogue_8p:{label:"8-page A4 Catalogue",setup:5500,unit:24},
+      biz_card:{label:"Premium Business Cards",setup:900,unit:1.80},
+      carton_box:{label:"Custom Mono Carton",setup:4800,unit:9.50}
+    };
+    const OPTIONS = {
+      qty:[{v:250,t:"250 pcs",s:"Digital"},{v:500,t:"500 pcs",s:"Digital"},{v:1000,t:"1,000 pcs",s:"Offset"},{v:2000,t:"2,000 pcs",s:"Volume rate"},{v:5000,t:"5,000 pcs",s:"Bulk"},{v:10000,t:"10,000 pcs",s:"Bulk rate"}],
+      paper:[{v:120,t:"120 GSM",s:"Light"},{v:150,t:"150 GSM",s:"Standard"},{v:170,t:"170 GSM",s:"Brochure"},{v:300,t:"300 GSM",s:"Art card"},{v:350,t:"350 GSM",s:"Board"}],
+      sides:[{v:"single",t:"Single-sided",s:"4+0 colour"},{v:"double",t:"Double-sided",s:"4+4 colour"}],
+      finish:[{v:"none",t:"Trim / fold",s:"Standard"},{v:"matte",t:"Matte lamination",s:"Velvet look"},{v:"gloss",t:"Gloss lamination",s:"Shine"},{v:"spotuv",t:"Matte + Spot UV",s:"Premium"}],
+      speed:[{v:"standard",t:"Standard",s:"3–4 working days"},{v:"express",t:"Express",s:"24–48 hours"}]
+    };
+    const MULTIPLIERS = {
+      paper:{120:1,150:1.10,170:1.22,300:1.45,350:1.65},
+      sides:{single:1,double:1.32},
+      finish:{none:1,matte:1.15,gloss:1.12,spotuv:1.35},
+      speed:{standard:1,express:1.25}
+    };
+    const LABELS = {
+      paper:{120:"120 GSM Art Paper",150:"150 GSM Art Paper",170:"170 GSM Art Paper",300:"300 GSM Art Card",350:"350 GSM Board"},
+      sides:{single:"Single-sided (4+0)",double:"Double-sided (4+4)"},
+      finish:{none:"Trim / fold only",matte:"Matte lamination",gloss:"Gloss lamination",spotuv:"Matte + Spot UV"},
+      speed:{standard:"Standard (3–4 days)",express:"Express (24–48 hours)"}
+    };
+    const state={product:"brochure_trifold",qty:1000,paper:170,sides:"double",finish:"matte",speed:"standard"};
+    const STORAGE="elegant-printing-premium-draft-v1";
+    let estimateText="";
 
-$("fields").innerHTML =
- `<label>Product<select id="product">${Object.entries(P).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join("")}</select></label>` +
- Object.entries(O).map(([k,[name,list]])=>`<label>${name}<select id="${k}">${list.map((x,i)=>`<option value="${i}" ${i===start[k]?"selected":""}>${x[0]}</option>`).join("")}</select></label>`).join("");
+    const $=id=>document.getElementById(id);
+    const money=n=>"৳"+Math.round(n).toLocaleString("en-IN");
+    function notify(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(notify.timer);notify.timer=setTimeout(()=>el.classList.remove("show"),2600)}
+    function wa(message){const number=CONFIG.whatsapp.replace(/\D/g,"");if(!/^8801\d{9}$/.test(number)){notify("Please configure a valid Bangladesh WhatsApp number in the code.");return}window.open("https://wa.me/"+number+"?text="+encodeURIComponent(message),"_blank","noopener")}
+    function saveDraft(){try{const form={name:$("name").value,company:$("company").value,phone:$("phone").value,artwork:$("artwork").value,specs:$("specs").value};localStorage.setItem(STORAGE,JSON.stringify({state,form}))}catch(e){}}
+    function loadDraft(){try{const saved=JSON.parse(localStorage.getItem(STORAGE)||"null");if(!saved)return;if(saved.state&&PRICE[saved.state.product])Object.assign(state,saved.state);if(saved.form)Object.keys(saved.form).forEach(k=>{const el=$(k);if(el)el.value=saved.form[k]||""})}catch(e){}}
+    function renderProducts(category="All"){
+      $("product-grid").innerHTML=PRODUCTS.filter(p=>category==="All"||p.category===category).map(p=>`
+        <article class="product"><div class="product-art"><span class="product-tag">${p.category}</span><span class="symbol">${p.symbol}</span></div>
+        <div class="product-body"><h3>${p.name}</h3><p>${p.desc}</p><div class="pills">${p.tags.map(t=>`<span>${t}</span>`).join("")}</div>
+        <div class="product-bottom"><div><span class="starting">Indicative starting rate</span><span class="price">${p.price}</span></div><button class="btn btn-dark" data-pick="${p.id}">Price this ↗</button></div></div></article>`).join("");
+    }
+    function renderOptions(){
+      $("est-product").innerHTML=PRODUCTS.map(p=>`<option value="${p.id}">${PRICE[p.id].label}</option>`).join("");
+      Object.entries(OPTIONS).forEach(([key,items])=>{
+        const target=$(key+"-options");
+        target.innerHTML=items.map(o=>`<button type="button" class="option" data-group="${key}" data-value="${o.v}">${o.t}<small>${o.s}</small></button>`).join("");
+      });
+    }
+    function compute(){
+      const p=PRICE[state.product],q=Number(state.qty);
+      const digital=q<=500;
+      let raw;
+      if(digital) raw=(p.setup*.35+q*p.unit*2.15);
+      else {const discount=q>=10000?.72:q>=5000?.80:q>=2000?.90:1;raw=p.setup+q*p.unit*discount}
+      raw*=MULTIPLIERS.paper[state.paper]*MULTIPLIERS.sides[state.sides]*MULTIPLIERS.finish[state.finish]*MULTIPLIERS.speed[state.speed];
+      const total=Math.round(raw/50)*50;
+      return {total,unit:total/q,digital};
+    }
+    function updateEstimate(){
+      const result=compute(),p=PRICE[state.product];
+      $("est-product").value=state.product;
+      document.querySelectorAll(".option").forEach(b=>b.classList.toggle("active",String(state[b.dataset.group])===b.dataset.value));
+      $("method-label").textContent=result.digital?"Digital press · short run":"4-colour offset press";
+      $("total").textContent=money(result.total);
+      $("unit").textContent="৳"+result.unit.toFixed(2)+" per piece";
+      $("sum-product").textContent=p.label;
+      $("sum-qty").textContent=Number(state.qty).toLocaleString("en-IN")+" pcs";
+      $("sum-paper").textContent=LABELS.paper[state.paper];
+      $("sum-finish").textContent=LABELS.sides[state.sides]+" · "+LABELS.finish[state.finish];
+      $("sum-speed").textContent=LABELS.speed[state.speed];
+      estimateText=`Product: ${p.label}\nQuantity: ${Number(state.qty).toLocaleString("en-IN")} pcs\nProduction: ${result.digital?"Digital press":"4-colour offset press"}\nPaper: ${LABELS.paper[state.paper]}\nPrint: ${LABELS.sides[state.sides]}\nFinishing: ${LABELS.finish[state.finish]}\nTurnaround: ${LABELS.speed[state.speed]}\nEstimated total: ${money(result.total)} (৳${result.unit.toFixed(2)} per piece)`;
+      saveDraft();
+    }
+    function chooseProduct(id){if(!PRICE[id])return;state.product=id;updateEstimate();$("estimator").scrollIntoView({behavior:"smooth"})}
 
-$("cards").innerHTML = Object.entries(P).map(([k,v])=>`<article class="card"><h3>${v[0]}</h3><p>${v[3]}</p><strong>${v[4]}</strong><button class="btn light" onclick="pick('${k}')">Price this</button></article>`).join("");
-
-function calc(){
- const [name,setup,base] = P[$("product").value];
- const get = k => O[k][1][$(k).value];
- const [qty,discount] = get("qty");
- const mult = ["paper","sides","finish","speed"].reduce((m,k)=>m*get(k)[1],1);
- const digital = qty<=500;
- const raw = (digital ? setup*.35+qty*base*2.15 : setup+qty*base*discount)*mult;
- const total = Math.round(raw/50)*50;
- $("method").textContent = digital ? "Digital press" : "4-colour offset press";
- $("total").textContent = "৳"+total.toLocaleString("en-IN");
- $("unit").textContent = "৳"+(total/qty).toFixed(2)+" per piece";
- summary = `${name}\nQuantity: ${qty}\n${["paper","sides","finish","speed"].map(k=>get(k)[0]).join("\n")}\nEstimate: ৳${total}`;
-}
-function pick(k){ $("product").value=k; calc(); $("price").scrollIntoView(); }
-function openWA(text){ window.open(`https://wa.me/${WA}?text=${encodeURIComponent(text)}`,"_blank"); }
-function sendEstimate(){ openWA("Assalamu Alaikum! Please confirm this price:\n\n"+summary); }
-function fillForm(){ $("form").elements.specs.value=summary; $("order").scrollIntoView(); }
-
-$("form").onsubmit = e => {
- e.preventDefault();
- const f = Object.fromEntries(new FormData(e.target));
- openWA(`Quote request\nName: ${f.name}\nCompany: ${f.company}\nPhone: ${f.phone}\nArtwork: ${f.art}\n\n${f.specs}`);
-};
-$("fields").onchange = calc;
-$("wa-top").href = `https://wa.me/${WA}`;
-$("phone").href = "tel:+"+WA;
-$("phone").textContent = "+"+WA;
-calc();
-</script>
+    $("filters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));renderProducts(b.dataset.filter)});
+    $("product-grid").addEventListener("click",e=>{const b=e.target.closest("[data-pick]");if(b)chooseProduct(b.dataset.pick)});
+    $("est-product").addEventListener("change",e=>{state.product=e.target.value;updateEstimate()});
+    document.querySelectorAll(".option").forEach(()=>{});
+    document.addEventListener("click",e=>{const b=e.target.closest(".option");if(!b)return;const key=b.dataset.group;let value=b.dataset.value;if(key==="qty"||key==="paper")value=Number(value);state[key]=value;updateEstimate()});
+    $("send-estimate").addEventListener("click",()=>wa(`Hello ${CONFIG.name}, please confirm the following print estimate:\n\n${estimateText}`));
+    $("copy-to-form").addEventListener("click",()=>{$("specs").value=estimateText;saveDraft();$("contact").scrollIntoView({behavior:"smooth"});notify("Estimate added to the quotation form.")});
+    $("quote-form").addEventListener("submit",e=>{
+      e.preventDefault();
+      const data=Object.fromEntries(new FormData(e.currentTarget).entries());
+      const message=`Print quotation request\nName: ${data.name}\nCompany: ${data.company||"Not provided"}\nPhone: ${data.phone}\nArtwork: ${data.artwork}\n\nJob specifications:\n${data.specs}`;
+      wa(message);
+    });
+    $("clear-form").addEventListener("click",()=>{$("quote-form").reset();saveDraft();notify("Form cleared.")});
+    ["name","company","phone","artwork","specs"].forEach(id=>$(id).addEventListener("input",saveDraft));
+    $("top-wa").addEventListener("click",e=>{e.preventDefault();wa(`Hello ${CONFIG.name}, I would like to discuss a printing requirement.`)});
+    function applyConfig(){
+      $("brand-name").textContent=CONFIG.name;$("address").textContent=CONFIG.address;
+      $("phone-display").textContent=CONFIG.phone;$("phone-display").href="tel:"+CONFIG.whatsapp;
+      $("call-link").href="tel:"+CONFIG.whatsapp;$("email-display").textContent=CONFIG.email;$("email-display").href="mailto:"+CONFIG.email;
+      $("year").textContent=new Date().getFullYear();
+    }
+    applyConfig();loadDraft();renderProducts();renderOptions();updateEstimate();
+  </script>
 </body>
 </html>
