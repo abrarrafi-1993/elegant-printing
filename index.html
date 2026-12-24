@@ -2,144 +2,124 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Elegant Printing — Commercial Offset &amp; Digital Printing Press, Dhaka</title>
-  <meta name="description" content="Elegant Printing delivers precision brochure, flyer, catalogue, corporate stationery, and custom packaging printing in Dhaka, Bangladesh." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#111827" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Elegant Printing — Commercial Offset &amp; Digital Press, Dhaka</title>
+  <meta name="description" content="Elegant Printing delivers brochures, flyers, catalogues, corporate stationery, and custom packaging in Dhaka, Bangladesh." />
   <style>
     :root {
       --ink: #111827;
-      --ink-soft: #1f2937;
+      --ink-2: #1f2937;
       --paper: #faf9f6;
-      --white: #ffffff;
-      --muted: #64748b;
-      --border: #e5e7eb;
+      --surface: #ffffff;
+      --surface-dim: #f3f2ee;
+      --muted: #5b6472;
+      --border: #e5e4df;
       --gold: #b45309;
-      --gold-light: #fef3c7;
-      --accent: #0f172a;
+      --gold-soft: #fef3c7;
       --cyan: #06b6d4;
       --magenta: #ec4899;
       --yellow: #eab308;
       --whatsapp: #16a34a;
-      --radius: 16px;
-      --shadow: 0 12px 32px rgba(17, 24, 39, 0.07);
+      --whatsapp-dark: #15803d;
+      --radius: 18px;
+      --radius-sm: 12px;
+      --shadow: 0 8px 24px rgba(17, 24, 39, 0.06);
+      --header-h: 62px;
+      --bottom-nav-h: 68px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-h) + 14px);
+    }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-family: Roboto, "Segoe UI", system-ui, -apple-system, sans-serif;
       background: var(--paper);
       color: var(--ink);
-      line-height: 1.6;
+      line-height: 1.55;
+      overflow-x: hidden;
+      overscroll-behavior-y: contain;
+      padding-bottom: calc(var(--bottom-nav-h) + var(--safe-bottom) + 16px);
     }
 
     a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; touch-action: manipulation; }
 
     .container {
-      max-width: 1180px;
+      width: 100%;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 16px;
     }
 
-    /* Signature CMYK Registration Bar */
+    /* CMYK Micro Accent */
     .cmyk-bar {
       height: 4px;
-      width: 100%;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
+      position: sticky;
+      top: 0;
+      z-index: 70;
     }
     .cmyk-c { background: var(--cyan); }
     .cmyk-m { background: var(--magenta); }
     .cmyk-y { background: var(--yellow); }
     .cmyk-k { background: var(--ink); }
 
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 46px;
-      padding: 10px 22px;
-      border-radius: 12px;
-      font-size: 15px;
-      font-weight: 700;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: all 0.18s ease;
-      white-space: nowrap;
-    }
-
-    .btn-dark {
-      background: var(--ink);
-      color: var(--white);
-    }
-    .btn-dark:hover { background: #000; transform: translateY(-1px); }
-
-    .btn-gold {
-      background: var(--gold);
-      color: var(--white);
-    }
-    .btn-gold:hover { background: #92400e; transform: translateY(-1px); }
-
-    .btn-whatsapp {
-      background: var(--whatsapp);
-      color: var(--white);
-    }
-    .btn-whatsapp:hover { background: #15803d; }
-
-    .btn-outline {
-      background: transparent;
-      border-color: var(--border);
-      color: var(--ink);
-    }
-    .btn-outline:hover { background: var(--white); border-color: var(--ink); }
-
-    /* Navbar */
-    .navbar {
+    /* Top App Bar (Android Material Style) */
+    .app-bar {
       position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(250, 249, 246, 0.94);
-      backdrop-filter: blur(10px);
+      top: 4px;
+      z-index: 60;
+      height: var(--header-h);
+      background: rgba(250, 249, 246, 0.96);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
 
-    .nav-inner {
+    .app-bar-inner {
+      height: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 74px;
-      gap: 16px;
+      gap: 12px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      min-width: 0;
     }
 
     .brand-mark {
-      width: 42px;
-      height: 42px;
-      border-radius: 11px;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
       background: var(--ink);
-      color: var(--white);
+      color: #fff;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: Georgia, serif;
       font-weight: 700;
-      font-size: 19px;
+      font-size: 17px;
+      flex-shrink: 0;
       position: relative;
-      overflow: hidden;
     }
 
     .brand-dots {
@@ -150,18 +130,18 @@
     }
 
     .brand-dots i {
-      width: 5px;
-      height: 5px;
+      width: 4px;
+      height: 4px;
       border-radius: 50%;
-      display: block;
     }
 
     .brand-text strong {
       display: block;
-      font-size: 19px;
+      font-size: 16px;
       font-weight: 800;
-      letter-spacing: -0.4px;
+      letter-spacing: -0.3px;
       line-height: 1.15;
+      white-space: nowrap;
     }
 
     .brand-text span {
@@ -170,155 +150,163 @@
       font-weight: 700;
       color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: 0.7px;
+      letter-spacing: 0.5px;
     }
 
-    .nav-links {
-      display: flex;
+    .desktop-nav {
+      display: none;
       gap: 24px;
       font-size: 14px;
       font-weight: 600;
-      color: var(--ink-soft);
+      color: var(--ink-2);
     }
+    .desktop-nav a:hover { color: var(--gold); }
 
-    .nav-links a:hover { color: var(--gold); }
-
-    .nav-actions {
+    .top-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .menu-toggle {
-      display: none;
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--white);
-      font-size: 22px;
+    /* Buttons (Android 48px Touch Targets) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 10px 18px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      border: 1px solid transparent;
       cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+      white-space: nowrap;
+      user-select: none;
     }
 
-    .mobile-menu {
-      display: none;
-      background: var(--white);
-      border-bottom: 1px solid var(--border);
-      padding: 16px 20px 22px;
-      flex-direction: column;
-      gap: 14px;
+    .btn:active { transform: scale(0.97); }
+
+    .btn-sm {
+      min-height: 42px;
+      padding: 8px 14px;
+      font-size: 13px;
+      border-radius: 12px;
     }
 
-    .mobile-menu.open { display: flex; }
+    .btn-dark { background: var(--ink); color: #fff; }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-whatsapp { background: var(--whatsapp); color: #fff; }
+    .btn-whatsapp:active { background: var(--whatsapp-dark); }
+    .btn-outline { background: var(--surface); border-color: var(--border); color: var(--ink); }
+    .btn-soft { background: var(--surface-dim); color: var(--ink); }
+    .btn-block { width: 100%; }
 
     /* Hero */
     .hero {
-      padding: 72px 0 64px;
+      padding: 28px 0 36px;
       background:
-        radial-gradient(circle at 85% 20%, rgba(180, 83, 9, 0.08), transparent 45%),
-        radial-gradient(circle at 12% 85%, rgba(6, 182, 212, 0.07), transparent 45%),
+        radial-gradient(circle at 90% 10%, rgba(180, 83, 9, 0.1), transparent 48%),
+        radial-gradient(circle at 5% 90%, rgba(6, 182, 212, 0.08), transparent 48%),
         var(--paper);
       border-bottom: 1px solid var(--border);
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 42px;
+      grid-template-columns: 1fr;
+      gap: 24px;
       align-items: center;
     }
 
     .eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       font-size: 12px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 1px;
+      letter-spacing: 0.9px;
       color: var(--gold);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .hero h1 {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(34px, 4.8vw, 54px);
-      line-height: 1.1;
-      letter-spacing: -0.8px;
-      color: var(--ink);
-      margin-bottom: 18px;
+      font-size: clamp(28px, 6.8vw, 48px);
+      line-height: 1.12;
+      letter-spacing: -0.6px;
+      margin-bottom: 14px;
     }
 
     .hero p {
-      font-size: 17px;
+      font-size: 15px;
       color: var(--muted);
+      margin-bottom: 22px;
       max-width: 560px;
-      margin-bottom: 28px;
     }
 
     .hero-ctas {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 28px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 22px;
     }
 
-    .hero-metrics {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 28px;
-      padding-top: 22px;
-      border-top: 1px solid var(--border);
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
     }
 
-    .hero-metrics strong {
+    .kpi-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .kpi-box strong {
       display: block;
-      font-size: 22px;
+      font-size: 15px;
       font-weight: 800;
       color: var(--ink);
     }
 
-    .hero-metrics span {
-      font-size: 12px;
+    .kpi-box span {
+      font-size: 11px;
       color: var(--muted);
       font-weight: 600;
     }
 
-    /* Hero Visual Press Card */
-    .press-showcase {
+    /* Press Spec Card */
+    .press-card {
       background: var(--ink);
-      color: var(--white);
-      border-radius: 22px;
-      padding: 28px;
-      box-shadow: 0 24px 50px rgba(17, 24, 39, 0.18);
-      position: relative;
-      overflow: hidden;
+      color: #fff;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 18px 38px rgba(17, 24, 39, 0.16);
     }
 
-    .press-showcase::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at top right, rgba(234, 179, 8, 0.16), transparent 55%);
-      pointer-events: none;
-    }
-
-    .swatch-row {
+    .press-card-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 22px;
+      gap: 12px;
+      margin-bottom: 16px;
     }
 
-    .cmyk-pills {
+    .cmyk-dots {
       display: flex;
-      gap: 6px;
+      gap: 5px;
     }
 
-    .cmyk-pills span {
+    .cmyk-dots span {
       width: 24px;
       height: 24px;
-      border-radius: 6px;
+      border-radius: 7px;
       font-size: 11px;
       font-weight: 800;
       display: flex;
@@ -326,70 +314,69 @@
       justify-content: center;
     }
 
-    .spec-sheet {
+    .spec-rows {
       background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 18px;
+      padding: 12px 14px;
     }
 
-    .spec-sheet-row {
+    .spec-row {
       display: flex;
       justify-content: space-between;
-      padding: 8px 0;
+      gap: 10px;
+      padding: 7px 0;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       font-size: 13px;
     }
-
-    .spec-sheet-row:last-child { border-bottom: none; }
-    .spec-sheet-row span { color: rgba(255, 255, 255, 0.65); }
-    .spec-sheet-row strong { color: var(--white); }
+    .spec-row:last-child { border-bottom: none; }
+    .spec-row span { color: rgba(255, 255, 255, 0.65); }
+    .spec-row strong { text-align: right; }
 
     /* Sections */
-    section { padding: 72px 0; }
-    .section-white {
-      background: var(--white);
+    section { padding: 48px 0; }
+    .section-surface {
+      background: var(--surface);
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
     }
 
     .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 32px;
+      margin-bottom: 20px;
     }
 
     .section-title {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(26px, 3.2vw, 36px);
+      font-family: Georgia, serif;
+      font-size: clamp(23px, 5vw, 34px);
       line-height: 1.18;
-      color: var(--ink);
+      margin-bottom: 6px;
     }
 
     .section-sub {
+      font-size: 14px;
       color: var(--muted);
       max-width: 580px;
-      margin-top: 6px;
-      font-size: 15px;
     }
 
-    /* Filter Chips */
-    .filter-row {
+    /* Horizontal Swipe Chip Bar (Android Native Feel) */
+    .chip-scroller {
       display: flex;
-      flex-wrap: wrap;
       gap: 8px;
+      overflow-x: auto;
+      padding: 4px 0 12px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
     }
+    .chip-scroller::-webkit-scrollbar { display: none; }
 
     .chip {
-      min-height: 40px;
-      padding: 8px 18px;
+      flex-shrink: 0;
+      min-height: 42px;
+      padding: 8px 16px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: var(--white);
+      background: var(--surface);
       color: var(--muted);
       font-size: 14px;
       font-weight: 700;
@@ -397,100 +384,84 @@
       transition: all 0.15s ease;
     }
 
-    .chip.active,
-    .chip:hover {
+    .chip:active { transform: scale(0.96); }
+    .chip.active {
       background: var(--ink);
-      color: var(--white);
+      color: #fff;
       border-color: var(--ink);
     }
 
-    /* Product Cards */
+    /* Products Grid */
     .product-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 22px;
+      grid-template-columns: 1fr;
+      gap: 16px;
     }
 
     .prod-card {
-      background: var(--white);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .prod-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 18px 40px rgba(17, 24, 39, 0.12);
     }
 
     .prod-visual {
-      height: 170px;
+      height: 145px;
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
-      padding: 20px;
+      padding: 16px;
     }
 
-    .prod-badge {
+    .prod-tag {
       position: absolute;
       top: 12px;
       left: 12px;
       background: rgba(17, 24, 39, 0.85);
-      color: var(--white);
+      color: #fff;
       font-size: 11px;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
     }
 
     .prod-body {
-      padding: 20px;
+      padding: 16px;
       flex: 1;
       display: flex;
       flex-direction: column;
     }
 
-    .prod-title {
-      font-size: 19px;
-      font-weight: 800;
-      margin-bottom: 6px;
-      color: var(--ink);
-    }
+    .prod-title { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
+    .prod-desc { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
 
-    .prod-desc {
-      font-size: 14px;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-
-    .spec-tags {
+    .spec-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 16px;
       list-style: none;
+      margin-bottom: 14px;
     }
 
-    .spec-tags li {
+    .spec-pills li {
       font-size: 12px;
       font-weight: 600;
       background: var(--paper);
       border: 1px solid var(--border);
       padding: 3px 9px;
-      border-radius: 6px;
-      color: var(--ink-soft);
+      border-radius: 8px;
+      color: var(--ink-2);
     }
 
     .prod-footer {
       margin-top: auto;
-      padding-top: 14px;
+      padding-top: 12px;
       border-top: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -498,33 +469,228 @@
       gap: 10px;
     }
 
-    .price-small { font-size: 11px; color: var(--muted); display: block; }
-    .price-big { font-size: 19px; font-weight: 800; color: var(--ink); }
+    .price-small { display: block; font-size: 11px; color: var(--muted); }
+    .price-big { font-size: 18px; font-weight: 800; color: var(--ink); }
 
-    /* Instant Estimator */
-    .estimator-wrap {
+    /* ============================================================
+       ANDROID-FIRST TOUCH ESTIMATOR
+       ============================================================ */
+    .sticky-price-bar {
+      position: sticky;
+      top: calc(var(--header-h) + 4px);
+      z-index: 40;
+      background: var(--ink);
+      color: #fff;
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 12px 28px rgba(17, 24, 39, 0.22);
+    }
+
+    .sticky-price-meta { min-width: 0; }
+    .sticky-method {
+      font-size: 11px;
+      font-weight: 700;
+      color: #fde047;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .sticky-total {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+    }
+    .sticky-unit {
+      font-size: 12px;
+      color: #a5f3fc;
+      font-weight: 600;
+    }
+
+    .estimator-layout {
       display: grid;
-      grid-template-columns: 1.25fr 0.85fr;
-      gap: 26px;
-      align-items: start;
+      grid-template-columns: 1fr;
+      gap: 20px;
     }
 
-    .panel {
-      background: var(--white);
+    .est-panel {
+      background: var(--paper);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 26px;
-      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
     }
 
-    .form-grid {
+    .control-group-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+
+    .control-group-label span {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+    }
+
+    .control-group-label small {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gold);
+    }
+
+    /* Segmented Touch Grids */
+    .pill-grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
+      gap: 8px;
     }
 
-    .full { grid-column: 1 / -1; }
+    .pill-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
 
+    .opt-pill {
+      min-height: 48px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.25;
+      transition: all 0.14s ease;
+    }
+
+    .opt-pill small {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .opt-pill:active { transform: scale(0.96); }
+
+    .opt-pill.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(17, 24, 39, 0.16);
+    }
+
+    .opt-pill.active small { color: #fde047; }
+
+    .savings-tip {
+      background: var(--gold-soft);
+      border: 1px solid #fcd34d;
+      color: #78350f;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .savings-tip button {
+      background: var(--gold);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .summary-card {
+      background: var(--ink);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 16px 36px rgba(17, 24, 39, 0.16);
+    }
+
+    .summary-list {
+      list-style: none;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 12px 0;
+      margin: 14px 0 18px;
+      font-size: 13px;
+    }
+
+    .summary-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 5px 0;
+    }
+
+    .summary-list span { color: rgba(255, 255, 255, 0.65); }
+    .summary-list strong { text-align: right; }
+
+    .action-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    /* Accordion Cards (Android Friendly Compact Info) */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .card-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .card-box-paper { background: var(--paper); }
+
+    .badge-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .card-box h3 { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
+    .card-box p { font-size: 14px; color: var(--muted); }
+
+    /* Native Form Inputs (16px prevents mobile auto-zoom) */
     .field {
       display: flex;
       flex-direction: column;
@@ -533,7 +699,7 @@
 
     .field label {
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.5px;
       color: var(--muted);
@@ -543,266 +709,214 @@
     .field select,
     .field textarea {
       width: 100%;
-      min-height: 46px;
-      padding: 10px 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 15px;
-      font-family: inherit;
-      background: var(--paper);
+      min-height: 48px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 16px;
+      background: var(--surface);
       color: var(--ink);
     }
 
     .field input:focus,
     .field select:focus,
     .field textarea:focus {
-      outline: 2px solid rgba(180, 83, 9, 0.25);
+      outline: none;
       border-color: var(--gold);
-      background: var(--white);
+      box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.14);
     }
 
-    .quote-summary {
-      background: var(--ink);
-      color: var(--white);
-      border-radius: 18px;
-      padding: 26px;
-      box-shadow: 0 18px 40px rgba(17, 24, 39, 0.16);
-      position: sticky;
-      top: 94px;
-    }
-
-    .method-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(234, 179, 8, 0.18);
-      color: #fde047;
-      border: 1px solid rgba(234, 179, 8, 0.35);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 14px;
-    }
-
-    .quote-total-label {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: rgba(255, 255, 255, 0.65);
-    }
-
-    .quote-total {
-      font-size: 40px;
-      font-weight: 800;
-      letter-spacing: -1px;
-      line-height: 1.1;
-      margin: 6px 0;
-    }
-
-    .quote-unit {
-      font-size: 14px;
-      color: #a5f3fc;
-      font-weight: 600;
-      margin-bottom: 20px;
-    }
-
-    .summary-list {
-      list-style: none;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 14px 0;
-      margin-bottom: 20px;
-      font-size: 13px;
-    }
-
-    .summary-list li {
-      display: flex;
-      justify-content: space-between;
-      padding: 5px 0;
-      gap: 10px;
-    }
-
-    .summary-list span { color: rgba(255, 255, 255, 0.65); }
-    .summary-list strong { text-align: right; }
-
-    /* Finishes & Prepress Grid */
-    .grid-4 {
+    .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
-      gap: 20px;
+      grid-template-columns: 1fr;
+      gap: 14px;
     }
 
-    .info-card {
-      background: var(--paper);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-    }
-
-    .info-card-white {
-      background: var(--white);
-      box-shadow: var(--shadow);
-    }
-
-    .icon-box {
-      width: 44px;
-      height: 44px;
-      border-radius: 11px;
-      background: var(--ink);
-      color: var(--white);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 16px;
-      margin-bottom: 14px;
-    }
-
-    .info-card h3 {
-      font-size: 17px;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .info-card p {
-      font-size: 14px;
-      color: var(--muted);
-    }
-
-    /* Workflow Steps */
-    .steps-grid {
+    .contact-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: 1fr;
       gap: 18px;
     }
 
-    .step-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-    }
-
-    .step-num {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--gold);
-      letter-spacing: 0.8px;
-      margin-bottom: 8px;
-    }
-
-    /* Contact */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 26px;
-      align-items: start;
-    }
-
-    .contact-item {
+    .contact-row {
       display: flex;
       gap: 12px;
-      margin-bottom: 18px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
     }
-
-    .contact-item strong { display: block; font-size: 14px; }
-    .contact-item span, .contact-item a { font-size: 14px; color: var(--muted); }
-    .contact-item a:hover { color: var(--gold); text-decoration: underline; }
+    .contact-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .contact-row strong { display: block; font-size: 14px; }
+    .contact-row span, .contact-row a { font-size: 14px; color: var(--muted); }
 
     /* Footer */
     footer {
       background: var(--ink);
       color: rgba(255, 255, 255, 0.72);
-      padding: 48px 0 28px;
-      font-size: 14px;
+      padding: 36px 0 28px;
+      font-size: 13px;
     }
 
-    .footer-grid {
+    /* ============================================================
+       ANDROID MATERIAL 3 BOTTOM NAVIGATION BAR
+       ============================================================ */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 80;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 6px 8px calc(6px + var(--safe-bottom));
       display: grid;
-      grid-template-columns: 1.5fr 1fr 1fr;
-      gap: 28px;
-      padding-bottom: 28px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
     }
 
-    .footer-title {
-      color: var(--white);
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-
-    .footer-links {
-      list-style: none;
+    .bnav-item {
+      min-height: 52px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
       display: flex;
       flex-direction: column;
-      gap: 8px;
-    }
-
-    .footer-links a:hover { color: #fde047; }
-
-    .footer-bottom {
-      padding-top: 20px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 13px;
-      color: rgba(255, 255, 255, 0.5);
-    }
-
-    /* Floating WhatsApp */
-    .wa-float {
-      position: fixed;
-      bottom: 22px;
-      right: 22px;
-      z-index: 80;
-      background: var(--whatsapp);
-      color: var(--white);
-      padding: 12px 18px;
-      border-radius: 999px;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11px;
       font-weight: 700;
-      font-size: 14px;
-      box-shadow: 0 10px 25px rgba(22, 163, 74, 0.35);
+      cursor: pointer;
+      border-radius: 12px;
+    }
+
+    .bnav-icon {
+      width: 48px;
+      height: 28px;
+      border-radius: 999px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      justify-content: center;
+      font-size: 17px;
+      transition: background-color 0.18s ease, color 0.18s ease;
     }
 
-    .wa-float:hover { background: #15803d; transform: translateY(-2px); }
+    .bnav-item.active { color: var(--ink); }
+    .bnav-item.active .bnav-icon {
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
 
-    /* Toast */
+    /* ============================================================
+       ANDROID BOTTOM SHEET MODAL
+       ============================================================ */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.55);
+      z-index: 120;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .sheet-backdrop.open { display: flex; }
+
+    .bottom-sheet {
+      width: 100%;
+      max-width: 540px;
+      background: var(--surface);
+      border-radius: 24px 24px 0 0;
+      padding: 12px 20px calc(22px + var(--safe-bottom));
+      max-height: 88dvh;
+      overflow-y: auto;
+      animation: slideUp 0.22s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .sheet-handle {
+      width: 40px;
+      height: 4px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      margin: 0 auto 14px;
+    }
+
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .icon-close {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    /* Toast (Positioned cleanly above Bottom Nav) */
     .toast {
       position: fixed;
-      bottom: 82px;
-      left: 50%;
-      transform: translateX(-50%) translateY(90px);
+      left: 16px;
+      right: 16px;
+      bottom: calc(var(--bottom-nav-h) + var(--safe-bottom) + 14px);
+      max-width: 440px;
+      margin: 0 auto;
       background: var(--ink);
-      color: var(--white);
-      padding: 12px 22px;
-      border-radius: 12px;
+      color: #fff;
+      padding: 13px 18px;
+      border-radius: 14px;
       font-size: 14px;
       font-weight: 600;
-      z-index: 200;
-      transition: transform 0.25s ease;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+      transform: translateY(130px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 150;
     }
 
-    .toast.show { transform: translateX(-50%) translateY(0); }
-
-    @media (max-width: 960px) {
-      .hero-grid,
-      .estimator-wrap,
-      .contact-grid { grid-template-columns: 1fr; }
-      .quote-summary { position: static; }
-      .footer-grid { grid-template-columns: 1fr 1fr; }
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
     }
 
-    @media (max-width: 768px) {
-      .nav-links, .nav-actions .btn-outline { display: none; }
-      .menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
-      .form-grid { grid-template-columns: 1fr; }
-      .footer-grid { grid-template-columns: 1fr; }
+    /* Tablet & Desktop Enhancements */
+    @media (min-width: 720px) {
+      .container { padding: 0 24px; }
+      .product-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+      .info-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .form-grid { grid-template-columns: 1fr 1fr; }
+      .full { grid-column: 1 / -1; }
+      .sheet-backdrop { align-items: center; padding: 20px; }
+      .bottom-sheet { border-radius: 22px; padding: 18px 24px 24px; }
+      .sheet-handle { display: none; }
+    }
+
+    @media (min-width: 980px) {
+      body { padding-bottom: 0; }
+      .bottom-nav { display: none; }
+      .desktop-nav { display: flex; }
+      .hero { padding: 64px 0; }
+      .hero-grid { grid-template-columns: 1.15fr 0.85fr; gap: 40px; }
+      .hero-ctas { display: flex; }
+      .product-grid { grid-template-columns: repeat(3, 1fr); }
+      .estimator-layout { grid-template-columns: 1.25fr 0.85fr; align-items: start; }
+      .sticky-price-bar { display: none; }
+      .summary-card { position: sticky; top: calc(var(--header-h) + 20px); }
+      .info-grid { grid-template-columns: repeat(4, 1fr); }
+      .contact-grid { grid-template-columns: 0.95fr 1.25fr; gap: 24px; }
+      .toast { bottom: 24px; }
     }
   </style>
 </head>
@@ -815,10 +929,10 @@
     <div class="cmyk-k"></div>
   </div>
 
-  <!-- NAVBAR -->
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="#" class="brand">
+  <!-- TOP APP BAR -->
+  <header class="app-bar">
+    <div class="container app-bar-inner">
+      <a href="#top" class="brand">
         <div class="brand-mark">
           EP
           <div class="brand-dots">
@@ -833,396 +947,332 @@
         </div>
       </a>
 
-      <nav class="nav-links">
+      <nav class="desktop-nav">
         <a href="#products">Products</a>
         <a href="#estimator">Price Estimator</a>
-        <a href="#finishes">Finishes</a>
-        <a href="#prepress">File Guide</a>
+        <a href="#guide">Finishes &amp; Files</a>
         <a href="#contact">Contact</a>
       </nav>
 
-      <div class="nav-actions">
-        <a href="#estimator" class="btn btn-outline">Calculate Price</a>
-        <a href="#contact" class="btn btn-dark">Order Print</a>
-        <button class="menu-toggle" aria-label="Menu" onclick="toggleMobileMenu()">&#9776;</button>
+      <div class="top-actions">
+        <a id="top-call-btn" href="tel:+8801700000000" class="btn btn-outline btn-sm" aria-label="Call Elegant Printing">&#128222; Call</a>
+        <button class="btn btn-whatsapp btn-sm" onclick="quickWhatsAppGeneral()">WhatsApp</button>
       </div>
-    </div>
-
-    <div class="mobile-menu" id="mobile-menu">
-      <a href="#products" onclick="toggleMobileMenu()">Print Products</a>
-      <a href="#estimator" onclick="toggleMobileMenu()">Instant Price Estimator</a>
-      <a href="#finishes" onclick="toggleMobileMenu()">Finishing &amp; Paper Stock</a>
-      <a href="#prepress" onclick="toggleMobileMenu()">Artwork &amp; File Guide</a>
-      <a href="#contact" onclick="toggleMobileMenu()">Contact Dhaka Press</a>
-      <button class="btn btn-whatsapp" onclick="toggleMobileMenu(); quickWhatsAppGeneral()">WhatsApp Print Desk</button>
     </div>
   </header>
 
   <!-- HERO -->
-  <section class="hero">
+  <section id="top" class="hero">
     <div class="container hero-grid">
       <div>
-        <div class="eyebrow">Commercial Offset &amp; High-Speed Digital Press</div>
-        <h1>Crisp Brochures, Sharp Flyers &amp; Print That Feels Premium.</h1>
-        <p>From 170gsm tri-fold brochures and high-volume promotional flyers to corporate catalogues and custom mono cartons—<strong class="press-name">Elegant Printing</strong> pairs color-calibrated press accuracy with on-time Dhaka delivery.</p>
+        <div class="eyebrow">Dhaka Commercial Printing Press</div>
+        <h1>Sharp Brochures, Crisp Flyers &amp; Packaging Built to Impress.</h1>
+        <p>From 170gsm tri-fold brochures and bulk promotional flyers to corporate catalogues and custom mono cartons—calculate instant BDT rates right on your phone.</p>
         <div class="hero-ctas">
-          <a href="#estimator" class="btn btn-gold">Instant Print Estimator</a>
-          <button class="btn btn-whatsapp" onclick="quickWhatsAppGeneral()">&#128172; WhatsApp Artwork / Quote</button>
+          <a href="#estimator" class="btn btn-gold">Instant Price</a>
+          <button class="btn btn-dark" onclick="openSheet()">Order / Quote</button>
         </div>
-        <div class="hero-metrics">
-          <div>
-            <strong>100–350 GSM</strong>
-            <span>Art Paper, Art Card &amp; Board</span>
+        <div class="kpi-strip">
+          <div class="kpi-box">
+            <strong>100–350g</strong>
+            <span>Art &amp; Board</span>
           </div>
-          <div>
-            <strong>4-Color Offset</strong>
-            <span>CTP Plate Precision</span>
+          <div class="kpi-box">
+            <strong>4-Color</strong>
+            <span>CTP Offset</span>
           </div>
-          <div>
+          <div class="kpi-box">
             <strong>24–48 Hr</strong>
-            <span>Express Digital Runs</span>
+            <span>Rush Option</span>
           </div>
         </div>
       </div>
 
-      <div class="press-showcase">
-        <div class="swatch-row">
+      <div class="press-card">
+        <div class="press-card-top">
           <div>
-            <div style="font-size:11px; text-transform:uppercase; letter-spacing:1px; color:rgba(255,255,255,0.6);">Press Standard</div>
-            <strong style="font-size:18px;">Color-Calibrated Production</strong>
+            <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.8px; color:rgba(255,255,255,0.6);">Press Standard</div>
+            <strong style="font-size:17px;">Color-Calibrated Production</strong>
           </div>
-          <div class="cmyk-pills">
+          <div class="cmyk-dots">
             <span style="background:var(--cyan); color:#000;">C</span>
             <span style="background:var(--magenta); color:#fff;">M</span>
             <span style="background:var(--yellow); color:#000;">Y</span>
             <span style="background:#334155; color:#fff;">K</span>
           </div>
         </div>
-
-        <div class="spec-sheet">
-          <div class="spec-sheet-row">
-            <span>Popular Brochure Spec</span>
-            <strong>A4 Tri-Fold &middot; 170gsm Art</strong>
-          </div>
-          <div class="spec-sheet-row">
-            <span>Popular Flyer Spec</span>
-            <strong>A5 Double-Side &middot; 150gsm</strong>
-          </div>
-          <div class="spec-sheet-row">
-            <span>Finishing Options</span>
-            <strong>Matte, Gloss, Spot UV, Foil</strong>
-          </div>
-          <div class="spec-sheet-row">
-            <span>Accepted Files</span>
-            <strong>AI, PDF, PSD, CDR (CMYK)</strong>
-          </div>
-        </div>
-
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
-          <span style="font-size:13px; color:rgba(255,255,255,0.75);">Need design help before printing?</span>
-          <a href="#contact" style="font-size:13px; font-weight:700; color:#fde047;">Ask Prepress Team &rarr;</a>
+        <div class="spec-rows">
+          <div class="spec-row"><span>Best-Selling Brochure</span><strong>A4 Tri-Fold &middot; 170gsm</strong></div>
+          <div class="spec-row"><span>Bulk Promo Flyers</span><strong>A5 4+4 &middot; 150gsm Art</strong></div>
+          <div class="spec-row"><span>Finishing</span><strong>Matte, Gloss, Spot UV, Foil</strong></div>
+          <div class="spec-row"><span>Print Files</span><strong>AI, PDF, PSD, CDR (CMYK)</strong></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- PRODUCT CATALOG -->
+  <!-- PRODUCTS -->
   <section id="products">
     <div class="container">
       <div class="section-head">
-        <div>
-          <div class="eyebrow">What We Print</div>
-          <h2 class="section-title">Brochures, Flyers &amp; Commercial Print</h2>
-          <p class="section-sub">Select any product to load it directly into the estimator and customize paper weight, quantity, and lamination.</p>
-        </div>
-        <div class="filter-row" id="prod-filters">
-          <button class="chip active" onclick="filterProducts('All', this)">All Products</button>
-          <button class="chip" onclick="filterProducts('Brochures', this)">Brochures</button>
-          <button class="chip" onclick="filterProducts('Flyers', this)">Flyers</button>
-          <button class="chip" onclick="filterProducts('Corporate', this)">Corporate</button>
-          <button class="chip" onclick="filterProducts('Packaging', this)">Packaging</button>
-        </div>
+        <div class="eyebrow">Print Catalog</div>
+        <h2 class="section-title">Brochures, Flyers &amp; More</h2>
+        <p class="section-sub">Swipe categories and tap any product to load it into the instant calculator.</p>
+      </div>
+
+      <div class="chip-scroller" id="prod-filters" role="tablist">
+        <button class="chip active" onclick="filterProducts('All', this)">All Products</button>
+        <button class="chip" onclick="filterProducts('Brochures', this)">Brochures</button>
+        <button class="chip" onclick="filterProducts('Flyers', this)">Flyers</button>
+        <button class="chip" onclick="filterProducts('Corporate', this)">Corporate</button>
+        <button class="chip" onclick="filterProducts('Packaging', this)">Packaging</button>
       </div>
 
       <div class="product-grid" id="product-grid"></div>
     </div>
   </section>
 
-  <!-- LIVE PRINT COST ESTIMATOR -->
-  <section id="estimator" class="section-white">
+  <!-- ANDROID TOUCH ESTIMATOR -->
+  <section id="estimator" class="section-surface">
     <div class="container">
       <div class="section-head">
-        <div>
-          <div class="eyebrow">Transparent Pricing</div>
-          <h2 class="section-title">Instant Print Cost Estimator</h2>
-          <p class="section-sub">Configure your print job below for an immediate BDT estimate. Volume runs automatically unlock lower offset per-piece rates.</p>
-        </div>
+        <div class="eyebrow">Tap-to-Price Calculator</div>
+        <h2 class="section-title">Instant Print Cost Estimator</h2>
+        <p class="section-sub">Tap your specs below—rates update live and automatically switch to lower offset pricing at 1,000+ pcs.</p>
       </div>
 
-      <div class="estimator-wrap">
-        <div class="panel">
-          <div class="form-grid">
-            <div class="field full">
-              <label>Print Product</label>
-              <select id="est-product" onchange="calculateEstimate()">
-                <option value="flyer_a5">Flyer / Leaflet — A5 (5.8" &times; 8.3")</option>
-                <option value="flyer_a4">Flyer / Handbill — A4 (8.3" &times; 11.7")</option>
-                <option value="brochure_bifold">Bi-Fold Brochure (A4 folded to A5, 4 Panels)</option>
-                <option value="brochure_trifold" selected>Tri-Fold Brochure (A4 folded to DL, 6 Panels)</option>
-                <option value="catalogue_8p">Company Profile / Catalogue (8-Page A4 Saddle-Stitch)</option>
-                <option value="biz_card">Premium Business Cards (3.5" &times; 2")</option>
-                <option value="carton_box">Custom Product Packaging / Mono Carton</option>
-              </select>
-            </div>
+      <!-- Sticky Mobile/Tablet Live Bar -->
+      <div class="sticky-price-bar">
+        <div class="sticky-price-meta">
+          <div class="sticky-method" id="mob-method">4-Color Offset</div>
+          <div class="sticky-total" id="mob-total">৳0</div>
+          <div class="sticky-unit" id="mob-unit">৳0.00 / pc</div>
+        </div>
+        <button class="btn btn-whatsapp btn-sm" onclick="openSheet()">Review &amp; Order</button>
+      </div>
 
-            <div class="field">
-              <label>Quantity (Pieces)</label>
-              <select id="est-qty" onchange="calculateEstimate()">
-                <option value="250">250 pcs (Short Digital Run)</option>
-                <option value="500">500 pcs</option>
-                <option value="1000" selected>1,000 pcs (Offset Sweet Spot)</option>
-                <option value="2000">2,000 pcs</option>
-                <option value="5000">5,000 pcs (Best Value)</option>
-                <option value="10000">10,000 pcs (Bulk Commercial)</option>
-              </select>
-            </div>
+      <div class="estimator-layout">
+        <div class="est-panel">
+          <!-- Product Select -->
+          <div class="field">
+            <label for="est-product">1. Select Print Product</label>
+            <select id="est-product" onchange="setEst('product', this.value)">
+              <option value="brochure_trifold">Tri-Fold Brochure (A4 &rarr; DL, 6 Panels)</option>
+              <option value="brochure_bifold">Bi-Fold Brochure (A4 &rarr; A5, 4 Panels)</option>
+              <option value="flyer_a5">Flyer / Leaflet — A5 (5.8" &times; 8.3")</option>
+              <option value="flyer_a4">Flyer / Handbill — A4 (8.3" &times; 11.7")</option>
+              <option value="catalogue_8p">Company Profile / Catalogue (8-Page A4)</option>
+              <option value="biz_card">Premium Business Cards (3.5" &times; 2")</option>
+              <option value="carton_box">Custom Product Box / Mono Carton</option>
+            </select>
+          </div>
 
-            <div class="field">
-              <label>Paper Stock / GSM</label>
-              <select id="est-paper" onchange="calculateEstimate()">
-                <option value="1.0">120 GSM Art Paper (Standard Flyer)</option>
-                <option value="1.1">150 GSM Art Paper (Crisp Leaflet)</option>
-                <option value="1.22" selected>170 GSM Art Paper (Pro Brochure)</option>
-                <option value="1.45">300 GSM Art Card (Heavy / Cover)</option>
-                <option value="1.65">350 GSM Swedish / Duplex Board</option>
-              </select>
+          <!-- Quantity Touch Pills -->
+          <div>
+            <div class="control-group-label">
+              <span>2. Quantity (Pieces)</span>
+              <small id="qty-hint">Offset sweet spot</small>
             </div>
-
-            <div class="field">
-              <label>Print Sides (CMYK)</label>
-              <select id="est-sides" onchange="calculateEstimate()">
-                <option value="1.0">Single-Sided (4+0 Color)</option>
-                <option value="1.32" selected>Double-Sided (4+4 Full Color)</option>
-              </select>
-            </div>
-
-            <div class="field">
-              <label>Finishing &amp; Lamination</label>
-              <select id="est-finish" onchange="calculateEstimate()">
-                <option value="0">Standard Trim &amp; Fold (No Lamination)</option>
-                <option value="1.15" selected>Matte Lamination (Velvet Touch)</option>
-                <option value="1.12">Glossy Lamination (Vibrant Shine)</option>
-                <option value="1.35">Matte Lamination + Spot UV Highlight</option>
-                <option value="1.45">Die-Cut + Creasing / Gluing</option>
-              </select>
-            </div>
-
-            <div class="field full">
-              <label>Production Turnaround</label>
-              <select id="est-speed" onchange="calculateEstimate()">
-                <option value="1.0" selected>Standard Production (3–4 Working Days)</option>
-                <option value="1.25">Express Rush Priority (24–48 Hours, +25%)</option>
-              </select>
+            <div class="pill-grid-3" id="qty-pills">
+              <button type="button" class="opt-pill" data-val="250" onclick="setEst('qty', 250)">250<small>Digital</small></button>
+              <button type="button" class="opt-pill" data-val="500" onclick="setEst('qty', 500)">500<small>Digital</small></button>
+              <button type="button" class="opt-pill" data-val="1000" onclick="setEst('qty', 1000)">1,000<small>Offset</small></button>
+              <button type="button" class="opt-pill" data-val="2000" onclick="setEst('qty', 2000)">2,000<small>-10% rate</small></button>
+              <button type="button" class="opt-pill" data-val="5000" onclick="setEst('qty', 5000)">5,000<small>Best value</small></button>
+              <button type="button" class="opt-pill" data-val="10000" onclick="setEst('qty', 10000)">10,000<small>Bulk</small></button>
             </div>
           </div>
 
-          <p style="font-size:12px; color:var(--muted); margin-top:16px;">
-            * Estimates are indicative BDT prices for standard sizes. Final invoice confirms exact paper market rate, custom die blocks, and delivery charges.
-          </p>
+          <div class="savings-tip" id="savings-tip" style="display:none;">
+            <span id="savings-text"></span>
+            <button type="button" id="savings-btn">Upgrade</button>
+          </div>
+
+          <!-- Paper GSM Touch Pills -->
+          <div>
+            <div class="control-group-label">
+              <span>3. Paper Stock / GSM</span>
+              <small id="paper-hint">Pro Brochure</small>
+            </div>
+            <div class="pill-grid-3" id="paper-pills">
+              <button type="button" class="opt-pill" data-val="120" onclick="setEst('paper', 120)">120 GSM<small>Light Flyer</small></button>
+              <button type="button" class="opt-pill" data-val="150" onclick="setEst('paper', 150)">150 GSM<small>Crisp Flyer</small></button>
+              <button type="button" class="opt-pill" data-val="170" onclick="setEst('paper', 170)">170 GSM<small>Brochure</small></button>
+              <button type="button" class="opt-pill" data-val="300" onclick="setEst('paper', 300)">300 GSM<small>Art Card</small></button>
+              <button type="button" class="opt-pill" data-val="350" onclick="setEst('paper', 350)">350 GSM<small>Board</small></button>
+            </div>
+          </div>
+
+          <!-- Print Sides -->
+          <div>
+            <div class="control-group-label">
+              <span>4. Print Sides (CMYK)</span>
+            </div>
+            <div class="pill-grid-2" id="sides-pills">
+              <button type="button" class="opt-pill" data-val="single" onclick="setEst('sides', 'single')">Single-Sided<small>4+0 Color</small></button>
+              <button type="button" class="opt-pill" data-val="double" onclick="setEst('sides', 'double')">Double-Sided<small>4+4 Full Color</small></button>
+            </div>
+          </div>
+
+          <!-- Finishing -->
+          <div>
+            <div class="control-group-label">
+              <span>5. Lamination &amp; Finishing</span>
+            </div>
+            <div class="pill-grid-2" id="finish-pills">
+              <button type="button" class="opt-pill" data-val="none" onclick="setEst('finish', 'none')">Trim &amp; Fold Only<small>No lamination</small></button>
+              <button type="button" class="opt-pill" data-val="matte" onclick="setEst('finish', 'matte')">Matte Lamination<small>Velvet finish</small></button>
+              <button type="button" class="opt-pill" data-val="gloss" onclick="setEst('finish', 'gloss')">Gloss Lamination<small>Bright shine</small></button>
+              <button type="button" class="opt-pill" data-val="spotuv" onclick="setEst('finish', 'spotuv')">Matte + Spot UV<small>Raised logo pop</small></button>
+            </div>
+          </div>
+
+          <!-- Turnaround -->
+          <div>
+            <div class="control-group-label">
+              <span>6. Delivery Speed</span>
+            </div>
+            <div class="pill-grid-2" id="speed-pills">
+              <button type="button" class="opt-pill" data-val="standard" onclick="setEst('speed', 'standard')">Standard<small>3–4 Working Days</small></button>
+              <button type="button" class="opt-pill" data-val="express" onclick="setEst('speed', 'express')">Express Rush<small>24–48 Hrs (+25%)</small></button>
+            </div>
+          </div>
         </div>
 
-        <div class="quote-summary">
-          <div class="method-badge" id="sum-method">&#9881; 4-Color Offset Press</div>
-          <div class="quote-total-label">Estimated Print Total</div>
-          <div class="quote-total" id="sum-total">৳0</div>
-          <div class="quote-unit" id="sum-unit">৳0.00 per piece</div>
+        <!-- Live Quote Card -->
+        <div class="summary-card">
+          <div class="sticky-method" id="sum-method">&#9881; 4-Color Offset Press</div>
+          <div style="font-size:36px; font-weight:800; letter-spacing:-1px; line-height:1.15; margin-top:4px;" id="sum-total">৳0</div>
+          <div style="font-size:14px; color:#a5f3fc; font-weight:600;" id="sum-unit">৳0.00 per piece</div>
 
           <ul class="summary-list">
             <li><span>Product</span><strong id="sum-product">—</strong></li>
             <li><span>Quantity</span><strong id="sum-qty">—</strong></li>
-            <li><span>Paper Stock</span><strong id="sum-paper">—</strong></li>
+            <li><span>Paper</span><strong id="sum-paper">—</strong></li>
             <li><span>Print &amp; Finish</span><strong id="sum-finish">—</strong></li>
             <li><span>Turnaround</span><strong id="sum-speed">—</strong></li>
           </ul>
 
-          <div style="display:flex; flex-direction:column; gap:10px;">
-            <button class="btn btn-whatsapp" onclick="sendEstimateWhatsApp()">&#128172; Order This Spec on WhatsApp</button>
-            <button class="btn btn-gold" onclick="copyEstimateToForm()">Request Official Invoice Quote</button>
+          <div class="action-stack">
+            <button class="btn btn-whatsapp btn-block" onclick="sendEstimateWhatsApp()">&#128172; Order Spec on WhatsApp</button>
+            <button class="btn btn-gold btn-block" onclick="copyEstimateToForm()">Request Official Invoice</button>
+            <button class="btn btn-outline btn-block" style="background:rgba(255,255,255,0.08); color:#fff; border-color:rgba(255,255,255,0.2);" onclick="shareEstimate()">&#128228; Share Quote (Android Share)</button>
           </div>
+          <p style="font-size:11px; color:rgba(255,255,255,0.55); margin-top:12px;">
+            * Indicative BDT rate. Final quotation confirms current paper rate, die blocks, and Dhaka delivery.
+          </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- FINISHING & CRAFTSMANSHIP -->
-  <section id="finishes">
+  <!-- FINISHES & FILE GUIDE -->
+  <section id="guide">
     <div class="container">
       <div class="section-head">
-        <div>
-          <div class="eyebrow">Post-Press Finishing</div>
-          <h2 class="section-title">Finishes That Elevate Your Brand</h2>
-          <p class="section-sub">Great design deserves tactile finishing. All post-press lamination, creasing, and binding happen under strict quality inspection.</p>
-        </div>
+        <div class="eyebrow">Quality &amp; Prepress</div>
+        <h2 class="section-title">Finishing &amp; Print-Ready Checklist</h2>
+        <p class="section-sub">Send clean print files for faster turnaround—or ask our in-house graphic designers to prepare your layout.</p>
       </div>
 
-      <div class="grid-4">
-        <div class="info-card info-card-white">
-          <div class="icon-box">01</div>
-          <h3>Matte &amp; Gloss Lamination</h3>
-          <p>Thermal BOPP film protects brochures and covers from scratches and fingerprints while adding a refined velvet or high-gloss sheen.</p>
+      <div class="info-grid" style="margin-bottom:20px;">
+        <div class="card-box">
+          <div class="badge-num">01</div>
+          <h3>Matte &amp; Gloss Lam</h3>
+          <p>Thermal BOPP lamination protects brochures from scuffs and fingerprints with a smooth velvet or glossy look.</p>
         </div>
-        <div class="info-card info-card-white">
-          <div class="icon-box">02</div>
-          <h3>Spot UV &amp; Foil Stamping</h3>
-          <p>Make logos, headlines, or product images pop with raised gloss Spot UV coating or metallic gold and silver hot-foil stamping.</p>
+        <div class="card-box">
+          <div class="badge-num">02</div>
+          <h3>Spot UV &amp; Foil</h3>
+          <p>Highlight logos and headlines with raised gloss Spot UV or metallic gold and silver hot-foil stamping.</p>
         </div>
-        <div class="info-card info-card-white">
-          <div class="icon-box">03</div>
-          <h3>Precision Creasing &amp; Folding</h3>
-          <p>Clean mechanical scoring prevents ink cracking along brochure folds on heavy 170gsm–300gsm coated paper stocks.</p>
+        <div class="card-box">
+          <div class="badge-num">03</div>
+          <h3>CMYK + 300 DPI</h3>
+          <p>Keep artwork in CMYK color mode at 300 DPI resolution so printed brochures match your design closely.</p>
         </div>
-        <div class="info-card info-card-white">
-          <div class="icon-box">04</div>
-          <h3>Binding &amp; Die-Cutting</h3>
-          <p>Center-pin saddle stitching, perfect PUR binding for thick catalogues, Wire-O calendars, and custom-shaped packaging dies.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PREPRESS & WORKFLOW -->
-  <section id="prepress" class="section-white">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow">Print-Ready Checklist</div>
-          <h2 class="section-title">How to Prepare Your Artwork</h2>
-          <p class="section-sub">Send print-ready files for faster turnaround—or let our in-house graphic designers set up your brochure and flyer layouts.</p>
-        </div>
-      </div>
-
-      <div class="grid-4" style="margin-bottom:44px;">
-        <div class="info-card">
-          <h3>CMYK Color Mode</h3>
-          <p>Set artwork to CMYK (not RGB) so screen colors match offset ink output closely without dull shifts.</p>
-        </div>
-        <div class="info-card">
-          <h3>300 DPI Resolution</h3>
-          <p>Ensure embedded photos and banners are 300 DPI at actual print size to avoid blurry text or pixelation.</p>
-        </div>
-        <div class="info-card">
-          <h3>3 mm Bleed Margin</h3>
-          <p>Extend background colors and images 3 mm past the trim edge, keeping critical text 5 mm inside.</p>
-        </div>
-        <div class="info-card">
-          <h3>Outlined Fonts &amp; PDF/AI</h3>
-          <p>Convert fonts to curves/outlines and share Adobe Illustrator (.ai), Press PDF, PSD, or CorelDRAW files.</p>
-        </div>
-      </div>
-
-      <div class="steps-grid">
-        <div class="step-card">
-          <div class="step-num">STEP 01</div>
-          <h3 style="margin-bottom:6px;">Share Spec &amp; Quantity</h3>
-          <p style="font-size:14px; color:var(--muted);">Use the instant estimator or WhatsApp your size, GSM, and quantity for a firm quote.</p>
-        </div>
-        <div class="step-card">
-          <div class="step-num">STEP 02</div>
-          <h3 style="margin-bottom:6px;">File Check &amp; Digital Proof</h3>
-          <p style="font-size:14px; color:var(--muted);">Our prepress desk checks bleed, folds, and resolution and sends a proof for approval.</p>
-        </div>
-        <div class="step-card">
-          <div class="step-num">STEP 03</div>
-          <h3 style="margin-bottom:6px;">CTP Plate &amp; Press Run</h3>
-          <p style="font-size:14px; color:var(--muted);">Printed on calibrated 4-color offset or digital presses followed by lamination and folding.</p>
-        </div>
-        <div class="step-card">
-          <div class="step-num">STEP 04</div>
-          <h3 style="margin-bottom:6px;">QC Packing &amp; Delivery</h3>
-          <p style="font-size:14px; color:var(--muted);">Moisture-safe kraft bundling with courier or van delivery across Dhaka and nationwide.</p>
+        <div class="card-box">
+          <div class="badge-num">04</div>
+          <h3>3mm Bleed &amp; AI/PDF</h3>
+          <p>Extend backgrounds 3mm past trim marks, outline fonts, and send AI, Press PDF, PSD, or CDR files.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- CONTACT -->
-  <section id="contact">
+  <section id="contact" class="section-surface">
     <div class="container">
       <div class="section-head">
-        <div>
-          <div class="eyebrow">Start Your Print Job</div>
-          <h2 class="section-title">Contact <span class="press-name">Elegant Printing</span></h2>
-          <p class="section-sub">Request paper sample swatches, corporate rate cards, or a formal quotation for your upcoming brochure or flyer campaign.</p>
-        </div>
+        <div class="eyebrow">Dhaka Press Desk</div>
+        <h2 class="section-title">Contact <span class="press-name">Elegant Printing</span></h2>
+        <p class="section-sub">Your draft saves automatically—switch apps anytime without losing your specifications.</p>
       </div>
 
       <div class="contact-grid">
-        <div class="panel">
-          <h3 style="margin-bottom:18px;">Press &amp; Client Desk</h3>
-          <div class="contact-item">
+        <div class="card-box card-box-paper">
+          <h3 style="margin-bottom:8px;">Office &amp; Production Desk</h3>
+          <div class="contact-row">
             <span>&#128205;</span>
             <div>
-              <strong>Press &amp; Office Address</strong>
-              <span id="press-address">142 Arambagh, Motijheel Commercial Area, Dhaka 1000, Bangladesh</span>
+              <strong>Address</strong>
+              <span id="press-address">142 Arambagh, Motijheel Commercial Area, Dhaka 1000</span>
             </div>
           </div>
-          <div class="contact-item">
+          <div class="contact-row">
             <span>&#128222;</span>
             <div>
               <strong>Phone &amp; WhatsApp</strong>
               <a id="press-phone" href="tel:+8801700000000">+880 1700-000000</a>
             </div>
           </div>
-          <div class="contact-item">
+          <div class="contact-row">
             <span>&#9993;</span>
             <div>
-              <strong>Artwork &amp; Quote Email</strong>
+              <strong>Artwork Email</strong>
               <a id="press-email" href="mailto:orders@elegantprintingbd.com">orders@elegantprintingbd.com</a>
             </div>
           </div>
-          <div class="contact-item">
+          <div class="contact-row">
             <span>&#128337;</span>
             <div>
-              <strong>Working Hours</strong>
-              <span>Saturday – Thursday: 9:30 AM – 8:00 PM</span>
+              <strong>Hours &amp; Payments</strong>
+              <span>Sat–Thu: 9:30 AM – 8:00 PM &middot; VAT Invoice, Bank, bKash &amp; Nagad</span>
             </div>
-          </div>
-          <div style="margin-top:18px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--muted);">
-            Corporate VAT/Mushak invoices, Bank Transfer, bKash, and Nagad accepted.
           </div>
         </div>
 
-        <form class="panel" onsubmit="handleQuoteSubmit(event)">
-          <h3 style="margin-bottom:16px;">Request Official Print Quotation</h3>
+        <form class="card-box card-box-paper" onsubmit="handleQuoteSubmit(event)">
+          <h3 style="margin-bottom:14px;">Request Official Print Quotation</h3>
           <div class="form-grid">
             <div class="field">
-              <label>Your Name</label>
-              <input type="text" id="q-name" placeholder="Full name" required />
+              <label for="q-name">Your Name</label>
+              <input type="text" id="q-name" placeholder="Full name" oninput="saveDraft()" required />
             </div>
             <div class="field">
-              <label>Company / Brand</label>
-              <input type="text" id="q-company" placeholder="Optional" />
+              <label for="q-company">Company / Brand</label>
+              <input type="text" id="q-company" placeholder="Optional" oninput="saveDraft()" />
             </div>
             <div class="field">
-              <label>Phone / WhatsApp</label>
-              <input type="tel" id="q-phone" placeholder="017XX-XXXXXX" required />
+              <label for="q-phone">Phone / WhatsApp</label>
+              <input type="tel" id="q-phone" inputmode="tel" placeholder="017XX-XXXXXX" oninput="saveDraft()" required />
             </div>
             <div class="field">
-              <label>Artwork Status</label>
-              <select id="q-artwork">
+              <label for="q-artwork">Artwork Status</label>
+              <select id="q-artwork" onchange="saveDraft()">
                 <option value="Ready to print (AI/PDF)">Ready to Print (AI / PDF)</option>
-                <option value="Need graphic design help">Need Design &amp; Layout Help</option>
-                <option value="Reprint existing sample">Reprint From Physical Sample</option>
+                <option value="Need graphic design help">Need Design &amp; Layout</option>
+                <option value="Reprint existing sample">Reprint From Sample</option>
               </select>
             </div>
             <div class="field full">
-              <label>Print Specifications (Product, Size, GSM, Quantity, Finishing)</label>
-              <textarea id="q-specs" rows="4" placeholder="e.g., 2,000 pcs A4 Tri-Fold Brochure, 170gsm Art Paper, both-side 4-color, Matte Lamination..." required></textarea>
+              <label for="q-specs">Job Specifications</label>
+              <textarea id="q-specs" rows="4" placeholder="Product, size, paper GSM, quantity, and finishing..." oninput="saveDraft()" required></textarea>
             </div>
           </div>
-          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;">
-            <button type="submit" class="btn btn-dark">Submit Quote Request</button>
-            <button type="button" class="btn btn-whatsapp" onclick="sendContactWhatsApp()">Send via WhatsApp</button>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px;">
+            <button type="submit" class="btn btn-dark">Submit Request</button>
+            <button type="button" class="btn btn-whatsapp" onclick="sendContactWhatsApp()">WhatsApp Quote</button>
           </div>
         </form>
       </div>
@@ -1231,81 +1281,95 @@
 
   <!-- FOOTER -->
   <footer>
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <div class="footer-title press-name" style="font-size:18px;">Elegant Printing</div>
-          <p>Full-service commercial offset and digital printing press in Dhaka delivering brochures, flyers, catalogues, corporate stationery, and custom packaging boxes.</p>
-        </div>
-        <div>
-          <div class="footer-title">Print Solutions</div>
-          <ul class="footer-links">
-            <li><a href="#products">Bi-Fold &amp; Tri-Fold Brochures</a></li>
-            <li><a href="#products">A4 / A5 Flyers &amp; Leaflets</a></li>
-            <li><a href="#products">Company Profiles &amp; Catalogues</a></li>
-            <li><a href="#products">Packaging &amp; Mono Cartons</a></li>
-          </ul>
-        </div>
-        <div>
-          <div class="footer-title">Quick Links</div>
-          <ul class="footer-links">
-            <li><a href="#estimator">Instant Price Estimator</a></li>
-            <li><a href="#finishes">Lamination &amp; Spot UV</a></li>
-            <li><a href="#prepress">Artwork Setup Guide</a></li>
-            <li><a href="#contact">Request Corporate Quote</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>&copy; <span id="yr"></span> <span class="press-name">Elegant Printing</span>. All rights reserved.</span>
-        <span>Dhaka, Bangladesh &middot; CMYK Precision Press</span>
-      </div>
+    <div class="container" style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px;">
+      <span>&copy; <span id="yr"></span> <strong class="press-name" style="color:#fff;">Elegant Printing</strong> &middot; Dhaka, Bangladesh</span>
+      <span>Brochures &middot; Flyers &middot; Catalogues &middot; Packaging</span>
     </div>
   </footer>
 
-  <!-- FLOATING WHATSAPP -->
-  <a href="javascript:void(0)" class="wa-float" onclick="quickWhatsAppGeneral()">
-    &#128172; WhatsApp Print Desk
-  </a>
+  <!-- ANDROID BOTTOM NAVIGATION BAR -->
+  <nav class="bottom-nav" aria-label="Primary Navigation">
+    <button class="bnav-item active" data-target="products" onclick="jumpTo('products', this)">
+      <span class="bnav-icon">&#128196;</span>
+      <span>Products</span>
+    </button>
+    <button class="bnav-item" data-target="estimator" onclick="jumpTo('estimator', this)">
+      <span class="bnav-icon">&#129518;</span>
+      <span>Price</span>
+    </button>
+    <button class="bnav-item" data-target="guide" onclick="jumpTo('guide', this)">
+      <span class="bnav-icon">&#10024;</span>
+      <span>Guide</span>
+    </button>
+    <button class="bnav-item" data-target="contact" onclick="jumpTo('contact', this)">
+      <span class="bnav-icon">&#128222;</span>
+      <span>Order</span>
+    </button>
+  </nav>
+
+  <!-- ANDROID MATERIAL BOTTOM SHEET -->
+  <div class="sheet-backdrop" id="quote-sheet">
+    <div class="bottom-sheet" role="dialog" aria-modal="true" aria-label="Print Estimate Summary">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <div style="font-size:11px; font-weight:800; color:var(--gold); text-transform:uppercase;">Ready to Print</div>
+          <h3 style="font-size:19px;">Your Estimate Spec Sheet</h3>
+        </div>
+        <button class="icon-close" onclick="closeSheet()" aria-label="Close">&times;</button>
+      </div>
+
+      <div style="background:var(--ink); color:#fff; border-radius:16px; padding:16px; margin-bottom:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:baseline; gap:10px;">
+          <strong style="font-size:28px;" id="sheet-total">৳0</strong>
+          <span style="font-size:13px; color:#a5f3fc; font-weight:700;" id="sheet-unit">৳0/pc</span>
+        </div>
+        <div style="font-size:12px; color:#fde047; font-weight:700; margin-top:2px;" id="sheet-method">—</div>
+        <pre id="sheet-details" style="margin-top:12px; padding-top:10px; border-top:1px solid rgba(255,255,255,0.12); font-family:inherit; font-size:13px; color:rgba(255,255,255,0.88); white-space:pre-wrap; line-height:1.55;"></pre>
+      </div>
+
+      <div class="action-stack">
+        <button class="btn btn-whatsapp btn-block" onclick="sendEstimateWhatsApp()">&#128172; Send Spec on WhatsApp</button>
+        <button class="btn btn-dark btn-block" onclick="closeSheet(); copyEstimateToForm()">Fill Official Quote Form</button>
+        <button class="btn btn-soft btn-block" onclick="shareEstimate()">&#128228; Share With Team / Copy</button>
+      </div>
+    </div>
+  </div>
 
   <div class="toast" id="toast"></div>
 
   <script>
     /* ============================================================
-       ELEGANT PRINTING SETTINGS — EDIT YOUR CONTACT DETAILS HERE
+       ELEGANT PRINTING CONFIG — EDIT YOUR REAL DETAILS HERE
        ============================================================ */
     const PRESS_CONFIG = {
       name: "Elegant Printing",
-      whatsappNumber: "8801700000000", // Replace with your WhatsApp number (880 + number, no +)
+      whatsappNumber: "8801700000000", // Replace with your BD WhatsApp number (880 + digits, no +)
       displayPhone: "+880 1700-000000",
       email: "orders@elegantprintingbd.com",
       address: "142 Arambagh, Motijheel Commercial Area, Dhaka 1000, Bangladesh"
     };
 
-    /* ============================================================
-       PRINT PRODUCTS CATALOG — EDIT OR ADD PRODUCTS BELOW
-       ============================================================ */
+    const STORAGE_KEY = "elegant_printing_android_v1";
+
     const PRODUCTS = [
       {
         id: "brochure_trifold",
         title: "Tri-Fold & Bi-Fold Brochures",
         category: "Brochures",
-        desc: "Crisp 4-panel or 6-panel folded brochures with mechanical creasing and vibrant double-sided CMYK color.",
-        specs: ["A4 / Letter Size", "150–170 GSM Art", "Matte / Gloss Lam", "Scored Folds"],
+        desc: "Crisp 4-panel or 6-panel folded brochures with scored creases and rich double-sided CMYK color.",
+        specs: ["A4 / Letter", "150–170 GSM", "Matte / Gloss", "Scored Fold"],
         startPrice: "৳4.80 / pc",
         minQty: "From 500 pcs",
         bg: "linear-gradient(135deg, #f8fafc, #e2e8f0)",
-        svg: `<svg width="150" height="105" viewBox="0 0 150 105" fill="none">
+        svg: `<svg width="140" height="96" viewBox="0 0 150 105" fill="none">
           <polygon points="15,18 55,10 55,90 15,96" fill="#1e293b"/>
-          <polygon points="55,10 95,18 95,96 55,90" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <polygon points="55,10 95,18 95,96 55,90" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/>
           <polygon points="95,18 135,10 135,90 95,96" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
           <rect x="24" y="28" width="22" height="4" rx="2" fill="#eab308"/>
-          <rect x="24" y="38" width="20" height="3" rx="1.5" fill="#94a3b8"/>
-          <rect x="63" y="26" width="24" height="18" rx="3" fill="#06b6d4" opacity="0.25"/>
+          <rect x="63" y="26" width="24" height="18" rx="3" fill="#06b6d4" opacity="0.28"/>
           <rect x="63" y="50" width="24" height="3" rx="1.5" fill="#475569"/>
-          <rect x="63" y="57" width="18" height="3" rx="1.5" fill="#94a3b8"/>
-          <rect x="103" y="28" width="22" height="3" rx="1.5" fill="#b45309"/>
-          <rect x="103" y="36" width="20" height="22" rx="3" fill="#b45309" opacity="0.2"/>
+          <rect x="103" y="34" width="20" height="24" rx="3" fill="#b45309" opacity="0.22"/>
         </svg>`
       },
       {
@@ -1313,112 +1377,135 @@
         title: "Promotional Flyers & Leaflets",
         category: "Flyers",
         desc: "High-impact handouts for launches, restaurants, real estate, and retail campaigns at bulk offset rates.",
-        specs: ["A5 / A4 / DL", "120–150 GSM Art", "Single or Both Side", "Fast Turnaround"],
+        specs: ["A5 / A4 / DL", "120–150 GSM", "Single / Both", "Fast Delivery"],
         startPrice: "৳1.90 / pc",
         minQty: "From 1,000 pcs",
         bg: "linear-gradient(135deg, #fffbeb, #fde68a)",
-        svg: `<svg width="140" height="105" viewBox="0 0 140 105" fill="none">
-          <rect x="28" y="16" width="68" height="82" rx="5" fill="#ffffff" stroke="#d97706" stroke-width="1.2" transform="rotate(-7 28 16)"/>
-          <rect x="44" y="12" width="70" height="84" rx="5" fill="#ffffff" stroke="#111827" stroke-width="1.5"/>
+        svg: `<svg width="130" height="96" viewBox="0 0 140 105" fill="none">
+          <rect x="28" y="16" width="68" height="82" rx="5" fill="#fff" stroke="#d97706" stroke-width="1.2" transform="rotate(-7 28 16)"/>
+          <rect x="44" y="12" width="70" height="84" rx="5" fill="#fff" stroke="#111827" stroke-width="1.5"/>
           <rect x="52" y="20" width="54" height="28" rx="4" fill="#111827"/>
           <circle cx="93" cy="34" r="8" fill="#ec4899"/>
-          <rect x="58" y="28" width="22" height="4" rx="2" fill="#ffffff"/>
-          <rect x="58" y="36" width="16" height="3" rx="1.5" fill="#eab308"/>
+          <rect x="58" y="28" width="22" height="4" rx="2" fill="#fff"/>
           <rect x="52" y="56" width="54" height="4" rx="2" fill="#334155"/>
-          <rect x="52" y="65" width="42" height="3" rx="1.5" fill="#94a3b8"/>
-          <rect x="52" y="73" width="48" height="3" rx="1.5" fill="#94a3b8"/>
-          <rect x="52" y="82" width="24" height="7" rx="3.5" fill="#b45309"/>
+          <rect x="52" y="66" width="42" height="3" rx="1.5" fill="#94a3b8"/>
         </svg>`
       },
       {
         id: "catalogue_8p",
         title: "Company Profiles & Catalogues",
         category: "Brochures",
-        desc: "Multi-page stitched or perfect-bound booklets with thick 300gsm laminated covers for B2B presentations.",
-        specs: ["8 to 64 Pages", "300gsm Cover", "150gsm Inside", "Spot UV Ready"],
+        desc: "Multi-page stitched or perfect-bound booklets with thick 300gsm laminated covers for B2B pitches.",
+        specs: ["8–64 Pages", "300g Cover", "150g Inside", "Spot UV Ready"],
         startPrice: "৳38 / pc",
         minQty: "From 250 pcs",
         bg: "linear-gradient(135deg, #ecfeff, #cffafe)",
-        svg: `<svg width="150" height="105" viewBox="0 0 150 105" fill="none">
-          <path d="M18 22 C45 14, 68 18, 75 24 L75 90 C68 84, 45 80, 18 88 Z" fill="#ffffff" stroke="#0e7490" stroke-width="1.5"/>
-          <path d="M132 22 C105 14, 82 18, 75 24 L75 90 C82 84, 105 80, 132 88 Z" fill="#ffffff" stroke="#0e7490" stroke-width="1.5"/>
-          <rect x="28" y="30" width="34" height="22" rx="3" fill="#06b6d4" opacity="0.28"/>
-          <rect x="28" y="58" width="34" height="3" rx="1.5" fill="#334155"/>
-          <rect x="28" y="65" width="26" height="3" rx="1.5" fill="#94a3b8"/>
+        svg: `<svg width="140" height="96" viewBox="0 0 150 105" fill="none">
+          <path d="M18 22 C45 14, 68 18, 75 24 L75 90 C68 84, 45 80, 18 88 Z" fill="#fff" stroke="#0e7490" stroke-width="1.5"/>
+          <path d="M132 22 C105 14, 82 18, 75 24 L75 90 C82 84, 105 80, 132 88 Z" fill="#fff" stroke="#0e7490" stroke-width="1.5"/>
+          <rect x="28" y="30" width="34" height="22" rx="3" fill="#06b6d4" opacity="0.3"/>
           <rect x="88" y="30" width="34" height="4" rx="2" fill="#111827"/>
-          <rect x="88" y="40" width="34" height="3" rx="1.5" fill="#94a3b8"/>
-          <rect x="88" y="48" width="30" height="3" rx="1.5" fill="#94a3b8"/>
-          <rect x="88" y="58" width="34" height="18" rx="3" fill="#111827"/>
+          <rect x="88" y="56" width="34" height="20" rx="3" fill="#111827"/>
         </svg>`
       },
       {
         id: "biz_card",
         title: "Business Cards & Corporate Kit",
         category: "Corporate",
-        desc: "Heavy 350gsm velvet matte cards, matching letterheads, pocket folders, and envelopes with crisp branding.",
-        specs: ["350 GSM Art Card", "Spot UV / Foil", "Letterheads", "Presentation Folders"],
+        desc: "Heavy 350gsm velvet matte cards, matching letterheads, pocket folders, and envelopes.",
+        specs: ["350 GSM Card", "Spot UV / Foil", "Letterheads", "Folders"],
         startPrice: "৳1,450 / 500",
         minQty: "From 250 pcs",
         bg: "linear-gradient(135deg, #f3f4f6, #e5e7eb)",
-        svg: `<svg width="150" height="105" viewBox="0 0 150 105" fill="none">
+        svg: `<svg width="140" height="96" viewBox="0 0 150 105" fill="none">
           <rect x="20" y="28" width="84" height="50" rx="6" fill="#111827"/>
           <rect x="30" y="39" width="28" height="4" rx="2" fill="#eab308"/>
-          <rect x="30" y="48" width="42" height="3" rx="1.5" fill="#94a3b8"/>
-          <rect x="46" y="44" width="84" height="50" rx="6" fill="#ffffff" stroke="#111827" stroke-width="1.5"/>
+          <rect x="46" y="44" width="84" height="50" rx="6" fill="#fff" stroke="#111827" stroke-width="1.5"/>
           <circle cx="62" cy="61" r="7" fill="#b45309"/>
           <rect x="76" y="56" width="38" height="4" rx="2" fill="#111827"/>
           <rect x="76" y="64" width="28" height="3" rx="1.5" fill="#64748b"/>
-          <rect x="56" y="78" width="60" height="3" rx="1.5" fill="#cbd5e1"/>
         </svg>`
       },
       {
         id: "flyer_a4",
         title: "A4 Menus, Posters & Spec Sheets",
         category: "Flyers",
-        desc: "Full-bleed A4 and A3 promotional sheets, restaurant menus, and real estate floorplans with vivid ink density.",
-        specs: ["A4 / A3 Sizes", "150–300 GSM", "Water-Resistant Lam", "Offset & Digital"],
+        desc: "Full-bleed A4 and A3 sheets, restaurant menus, and property floorplans with rich ink density.",
+        specs: ["A4 / A3", "150–300 GSM", "Water-Safe Lam", "Offset / Digital"],
         startPrice: "৳3.40 / pc",
         minQty: "From 500 pcs",
         bg: "linear-gradient(135deg, #fdf2f8, #fce7f3)",
-        svg: `<svg width="140" height="105" viewBox="0 0 140 105" fill="none">
-          <rect x="34" y="10" width="72" height="86" rx="5" fill="#ffffff" stroke="#db2777" stroke-width="1.5"/>
-          <rect x="42" y="18" width="56" height="34" rx="4" fill="#ec4899" opacity="0.18"/>
+        svg: `<svg width="130" height="96" viewBox="0 0 140 105" fill="none">
+          <rect x="34" y="10" width="72" height="86" rx="5" fill="#fff" stroke="#db2777" stroke-width="1.5"/>
+          <rect x="42" y="18" width="56" height="34" rx="4" fill="#ec4899" opacity="0.2"/>
           <polygon points="48,46 66,26 80,40 88,32 94,46" fill="#db2777" opacity="0.65"/>
           <rect x="42" y="60" width="42" height="4" rx="2" fill="#111827"/>
-          <rect x="42" y="69" width="56" height="3" rx="1.5" fill="#94a3b8"/>
-          <rect x="42" y="77" width="48" height="3" rx="1.5" fill="#94a3b8"/>
+          <rect x="42" y="70" width="56" height="3" rx="1.5" fill="#94a3b8"/>
         </svg>`
       },
       {
         id: "carton_box",
         title: "Custom Packaging & Mono Cartons",
         category: "Packaging",
-        desc: "Precision die-cut product boxes for pharmaceuticals, cosmetics, food, and retail with automatic pasting.",
-        specs: ["300–350 GSM Board", "Custom Die-Cut", "UV / Foil / Emboss", "Bulk Production"],
+        desc: "Precision die-cut boxes for pharmaceuticals, cosmetics, food, and retail with pasting.",
+        specs: ["300–350 GSM", "Die-Cut Box", "UV / Foil", "Bulk Runs"],
         startPrice: "৳14 / pc",
         minQty: "From 1,000 pcs",
         bg: "linear-gradient(135deg, #fef3c7, #fed7aa)",
-        svg: `<svg width="150" height="105" viewBox="0 0 150 105" fill="none">
+        svg: `<svg width="140" height="96" viewBox="0 0 150 105" fill="none">
           <polygon points="75,14 122,34 75,54 28,34" fill="#f59e0b" opacity="0.35" stroke="#b45309" stroke-width="1.5"/>
-          <polygon points="28,34 75,54 75,92 28,72" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
+          <polygon points="28,34 75,54 75,92 28,72" fill="#fff" stroke="#b45309" stroke-width="1.5"/>
           <polygon points="122,34 75,54 75,92 122,72" fill="#1e293b" stroke="#111827" stroke-width="1.5"/>
-          <line x1="51" y1="24" x2="98" y2="44" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4 3"/>
         </svg>`
       }
     ];
 
-    /* Base cost tables for realistic offset vs digital estimation (BDT) */
-    const ESTIMATE_CONFIG = {
+    const EST_PRODUCTS = {
+      brochure_trifold: { label: "Tri-Fold Brochure (A4)", setup: 2800, baseUnit: 3.70 },
+      brochure_bifold:  { label: "Bi-Fold Brochure (A4)", setup: 2600, baseUnit: 3.40 },
       flyer_a5:         { label: "Flyer / Leaflet (A5)", setup: 1800, baseUnit: 1.45 },
       flyer_a4:         { label: "Flyer / Sheet (A4)", setup: 2200, baseUnit: 2.65 },
-      brochure_bifold:  { label: "Bi-Fold Brochure (A4)", setup: 2600, baseUnit: 3.40 },
-      brochure_trifold: { label: "Tri-Fold Brochure (A4)", setup: 2800, baseUnit: 3.70 },
       catalogue_8p:     { label: "8-Page A4 Catalogue", setup: 5500, baseUnit: 24.00 },
       biz_card:         { label: "Premium Business Cards", setup: 900,  baseUnit: 1.80 },
       carton_box:       { label: "Custom Mono Carton Box", setup: 4800, baseUnit: 9.50 }
     };
 
+    const PAPER_MAP = {
+      120: { label: "120 GSM Art Paper", hint: "Light Promo Flyer", mult: 1.00 },
+      150: { label: "150 GSM Art Paper", hint: "Crisp Standard Leaflet", mult: 1.10 },
+      170: { label: "170 GSM Art Paper", hint: "Pro Brochure Standard", mult: 1.22 },
+      300: { label: "300 GSM Art Card",  hint: "Thick Cover / Card", mult: 1.45 },
+      350: { label: "350 GSM Board",     hint: "Heavy Box / Luxury Card", mult: 1.65 }
+    };
+
+    const SIDES_MAP = {
+      single: { label: "Single-Sided (4+0)", mult: 1.00 },
+      double: { label: "Double-Sided (4+4)", mult: 1.32 }
+    };
+
+    const FINISH_MAP = {
+      none:   { label: "Trim & Fold Only", mult: 1.00 },
+      matte:  { label: "Matte Lamination", mult: 1.15 },
+      gloss:  { label: "Gloss Lamination", mult: 1.12 },
+      spotuv: { label: "Matte + Spot UV",  mult: 1.35 }
+    };
+
+    const SPEED_MAP = {
+      standard: { label: "Standard (3–4 Days)", mult: 1.00 },
+      express:  { label: "Express Rush (24–48h)", mult: 1.25 }
+    };
+
+    let estState = {
+      product: "brochure_trifold",
+      qty: 1000,
+      paper: 170,
+      sides: "double",
+      finish: "matte",
+      speed: "standard"
+    };
+
     let lastEstimateSummary = "";
+    let toastTimer;
 
     function formatBDT(num) {
       return "৳" + Math.round(num).toLocaleString("en-IN");
@@ -1436,16 +1523,19 @@
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 3200);
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
     }
 
     function applyConfig() {
       document.querySelectorAll(".press-name").forEach(el => el.textContent = PRESS_CONFIG.name);
       document.getElementById("press-address").textContent = PRESS_CONFIG.address;
 
+      const phoneHref = "tel:+" + PRESS_CONFIG.whatsappNumber;
       const phoneEl = document.getElementById("press-phone");
       phoneEl.textContent = PRESS_CONFIG.displayPhone;
-      phoneEl.href = "tel:+" + PRESS_CONFIG.whatsappNumber;
+      phoneEl.href = phoneHref;
+      document.getElementById("top-call-btn").href = phoneHref;
 
       const emailEl = document.getElementById("press-email");
       emailEl.textContent = PRESS_CONFIG.email;
@@ -1457,17 +1547,16 @@
     function renderProducts(cat = "All") {
       const grid = document.getElementById("product-grid");
       const items = PRODUCTS.filter(p => cat === "All" || p.category === cat);
-
       grid.innerHTML = items.map(p => `
         <article class="prod-card">
           <div class="prod-visual" style="background:${p.bg};">
-            <span class="prod-badge">${esc(p.category)}</span>
+            <span class="prod-tag">${esc(p.category)}</span>
             ${p.svg}
           </div>
           <div class="prod-body">
             <h3 class="prod-title">${esc(p.title)}</h3>
             <p class="prod-desc">${esc(p.desc)}</p>
-            <ul class="spec-tags">
+            <ul class="spec-pills">
               ${p.specs.map(s => `<li>${esc(s)}</li>`).join("")}
             </ul>
             <div class="prod-footer">
@@ -1475,7 +1564,7 @@
                 <span class="price-small">${esc(p.minQty)}</span>
                 <span class="price-big">${esc(p.startPrice)}</span>
               </div>
-              <button class="btn btn-dark" onclick="selectForEstimator('${p.id}')">Configure &rarr;</button>
+              <button class="btn btn-dark btn-sm" onclick="selectProduct('${p.id}')">Price It &rarr;</button>
             </div>
           </div>
         </article>
@@ -1488,92 +1577,169 @@
       renderProducts(cat);
     }
 
-    function selectForEstimator(productId) {
-      const sel = document.getElementById("est-product");
-      if (ESTIMATE_CONFIG[productId]) {
-        sel.value = productId;
+    function selectProduct(id) {
+      if (EST_PRODUCTS[id]) {
+        estState.product = id;
+        document.getElementById("est-product").value = id;
         calculateEstimate();
+        saveDraft();
       }
-      document.getElementById("estimator").scrollIntoView({ behavior: "smooth" });
+      jumpTo("estimator");
+    }
+
+    function setEst(key, val) {
+      estState[key] = val;
+      syncEstimatorPills();
+      calculateEstimate();
+      saveDraft();
+    }
+
+    function syncEstimatorPills() {
+      document.getElementById("est-product").value = estState.product;
+      const syncGroup = (id, activeVal) => {
+        document.querySelectorAll(`#${id} .opt-pill`).forEach(btn => {
+          btn.classList.toggle("active", String(btn.dataset.val) === String(activeVal));
+        });
+      };
+      syncGroup("qty-pills", estState.qty);
+      syncGroup("paper-pills", estState.paper);
+      syncGroup("sides-pills", estState.sides);
+      syncGroup("finish-pills", estState.finish);
+      syncGroup("speed-pills", estState.speed);
+    }
+
+    function computePrice(stateObj) {
+      const conf = EST_PRODUCTS[stateObj.product];
+      const pMult = PAPER_MAP[stateObj.paper].mult;
+      const sMult = SIDES_MAP[stateObj.sides].mult;
+      const fMult = FINISH_MAP[stateObj.finish].mult;
+      const spMult = SPEED_MAP[stateObj.speed].mult;
+      const qty = Number(stateObj.qty);
+
+      let raw;
+      let isDigital = qty <= 500;
+      if (isDigital) {
+        raw = (conf.setup * 0.35 + qty * (conf.baseUnit * 2.15)) * pMult * sMult * fMult * spMult;
+      } else {
+        const disc = qty >= 10000 ? 0.72 : qty >= 5000 ? 0.80 : qty >= 2000 ? 0.90 : 1.0;
+        raw = (conf.setup + qty * conf.baseUnit * disc) * pMult * sMult * fMult * spMult;
+      }
+      const total = Math.round(raw / 50) * 50;
+      return { total, perPiece: total / qty, isDigital };
     }
 
     function calculateEstimate() {
-      const prodKey = document.getElementById("est-product").value;
-      const qty = Number(document.getElementById("est-qty").value);
-      const paperSelect = document.getElementById("est-paper");
-      const sidesSelect = document.getElementById("est-sides");
-      const finishSelect = document.getElementById("est-finish");
-      const speedSelect = document.getElementById("est-speed");
+      const conf = EST_PRODUCTS[estState.product];
+      const paper = PAPER_MAP[estState.paper];
+      const sides = SIDES_MAP[estState.sides];
+      const finish = FINISH_MAP[estState.finish];
+      const speed = SPEED_MAP[estState.speed];
 
-      const paperMult = Number(paperSelect.value);
-      const sidesMult = Number(sidesSelect.value);
-      const finishVal = Number(finishSelect.value);
-      const finishMult = finishVal === 0 ? 1.0 : finishVal;
-      const speedMult = Number(speedSelect.value);
+      const { total, perPiece, isDigital } = computePrice(estState);
+      const methodLabel = isDigital ? "⚡ Digital Press (Short Run)" : "⚙ 4-Color Offset Press (CTP)";
+      const unitStr = `৳${perPiece.toFixed(2)} / pc`;
 
-      const conf = ESTIMATE_CONFIG[prodKey];
+      document.getElementById("qty-hint").textContent = isDigital ? "Fast digital print" : "Lower offset unit cost";
+      document.getElementById("paper-hint").textContent = paper.hint;
 
-      // Realistic volume curve: digital for <= 500 pcs, 4-color offset for 1000+ pcs
-      let total;
-      let methodLabel;
-      if (qty <= 500) {
-        methodLabel = "⚡ High-Speed Digital Press";
-        const digitalUnit = conf.baseUnit * 2.15;
-        total = (conf.setup * 0.35 + qty * digitalUnit) * paperMult * sidesMult * finishMult * speedMult;
+      // Smart volume nudge when on 500 pcs
+      const tipBox = document.getElementById("savings-tip");
+      if (estState.qty === 500) {
+        const next1k = computePrice({ ...estState, qty: 1000 });
+        const pctDrop = Math.round((1 - next1k.perPiece / perPiece) * 100);
+        document.getElementById("savings-text").textContent =
+          `Tip: 1,000 pcs drops unit cost by ${pctDrop}% to ৳${next1k.perPiece.toFixed(2)}/pc`;
+        document.getElementById("savings-btn").onclick = () => setEst("qty", 1000);
+        tipBox.style.display = "flex";
       } else {
-        methodLabel = "⚙ 4-Color Offset Press (CTP)";
-        const volDiscount = qty >= 10000 ? 0.72 : qty >= 5000 ? 0.80 : qty >= 2000 ? 0.90 : 1.0;
-        total = (conf.setup + qty * conf.baseUnit * volDiscount) * paperMult * sidesMult * finishMult * speedMult;
+        tipBox.style.display = "none";
       }
 
-      total = Math.round(total / 50) * 50;
-      const perPiece = (total / qty).toFixed(2);
+      // Sync Sticky Mobile Bar + Desktop Card + Bottom Sheet
+      ["mob-method", "sum-method", "sheet-method"].forEach(id => {
+        document.getElementById(id).textContent = methodLabel;
+      });
+      ["mob-total", "sum-total", "sheet-total"].forEach(id => {
+        document.getElementById(id).textContent = formatBDT(total);
+      });
+      ["mob-unit", "sum-unit", "sheet-unit"].forEach(id => {
+        document.getElementById(id).textContent = unitStr;
+      });
 
-      const paperText = paperSelect.options[paperSelect.selectedIndex].text.split(" (")[0];
-      const sidesText = sidesSelect.options[sidesSelect.selectedIndex].text.split(" (")[0];
-      const finishText = finishSelect.options[finishSelect.selectedIndex].text.split(" (")[0];
-      const speedText = speedSelect.options[speedSelect.selectedIndex].text.split(" (")[0];
-
-      document.getElementById("sum-method").textContent = methodLabel;
-      document.getElementById("sum-total").textContent = formatBDT(total);
-      document.getElementById("sum-unit").textContent = `৳${perPiece} per piece`;
       document.getElementById("sum-product").textContent = conf.label;
-      document.getElementById("sum-qty").textContent = qty.toLocaleString("en-IN") + " pcs";
-      document.getElementById("sum-paper").textContent = paperText;
-      document.getElementById("sum-finish").textContent = `${sidesText} · ${finishText}`;
-      document.getElementById("sum-speed").textContent = speedText;
+      document.getElementById("sum-qty").textContent = estState.qty.toLocaleString("en-IN") + " pcs";
+      document.getElementById("sum-paper").textContent = paper.label;
+      document.getElementById("sum-finish").textContent = `${sides.label.split(" ")[0]} · ${finish.label}`;
+      document.getElementById("sum-speed").textContent = speed.label;
 
       lastEstimateSummary =
         `Product: ${conf.label}\n` +
-        `Quantity: ${qty.toLocaleString("en-IN")} pcs\n` +
-        `Paper: ${paperText}\n` +
-        `Print: ${sidesText}\n` +
-        `Finish: ${finishText}\n` +
-        `Turnaround: ${speedText}\n` +
-        `Estimated Total: ${formatBDT(total)} (৳${perPiece}/pc)`;
+        `Quantity: ${estState.qty.toLocaleString("en-IN")} pcs (${isDigital ? "Digital" : "4-Color Offset"})\n` +
+        `Paper: ${paper.label}\n` +
+        `Print: ${sides.label}\n` +
+        `Finishing: ${finish.label}\n` +
+        `Turnaround: ${speed.label}\n` +
+        `Estimated Total: ${formatBDT(total)} (${unitStr})`;
+
+      document.getElementById("sheet-details").textContent = lastEstimateSummary;
+    }
+
+    /* Android Bottom Sheet */
+    function openSheet() {
+      document.getElementById("quote-sheet").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeSheet() {
+      document.getElementById("quote-sheet").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("quote-sheet").addEventListener("click", e => {
+      if (e.target.id === "quote-sheet") closeSheet();
+    });
+
+    /* Android Native Share API + Clipboard Fallback */
+    async function shareEstimate() {
+      const text = `${PRESS_CONFIG.name} — Print Estimate\n\n${lastEstimateSummary}\n\nWhatsApp: ${PRESS_CONFIG.displayPhone}`;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: `${PRESS_CONFIG.name} Print Quote`, text });
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => showToast("Quote copied to clipboard!"));
+      } else {
+        showToast("Use WhatsApp button to share this spec.");
+      }
     }
 
     function sendEstimateWhatsApp() {
-      const msg = `Assalamu Alaikum ${PRESS_CONFIG.name}! I would like to confirm pricing for this print job:\n\n${lastEstimateSummary}`;
+      const msg = `Assalamu Alaikum ${PRESS_CONFIG.name}! Please confirm final pricing for:\n\n${lastEstimateSummary}`;
+      window.open(`https://wa.me/${PRESS_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function quickWhatsAppGeneral() {
+      const msg = `Assalamu Alaikum ${PRESS_CONFIG.name}! I need a quote for printing brochures / flyers.`;
       window.open(`https://wa.me/${PRESS_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
     function copyEstimateToForm() {
       document.getElementById("q-specs").value = lastEstimateSummary;
-      document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
-      showToast("Specs copied into quote form below!");
-    }
-
-    function quickWhatsAppGeneral() {
-      const msg = `Assalamu Alaikum ${PRESS_CONFIG.name}! I need a quotation for printing brochures / flyers.`;
-      window.open(`https://wa.me/${PRESS_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank");
+      saveDraft();
+      jumpTo("contact");
+      showToast("Specs copied into quotation form!");
     }
 
     function handleQuoteSubmit(e) {
       e.preventDefault();
       const name = document.getElementById("q-name").value.trim();
       e.target.reset();
-      showToast(`Thank you, ${name}! ${PRESS_CONFIG.name} will send your formal quotation shortly.`);
+      clearFormDraft();
+      showToast(`Thank you, ${name}! ${PRESS_CONFIG.name} will contact you shortly.`);
     }
 
     function sendContactWhatsApp() {
@@ -1589,13 +1755,81 @@
       window.open(`https://wa.me/${PRESS_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
-    function toggleMobileMenu() {
-      document.getElementById("mobile-menu").classList.toggle("open");
+    /* Local Draft Persistence (Prevents data loss on Android tab reload) */
+    function saveDraft() {
+      try {
+        const payload = {
+          estState,
+          form: {
+            name: document.getElementById("q-name").value,
+            company: document.getElementById("q-company").value,
+            phone: document.getElementById("q-phone").value,
+            artwork: document.getElementById("q-artwork").value,
+            specs: document.getElementById("q-specs").value
+          }
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (e) {}
+    }
+
+    function loadDraft() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.estState && EST_PRODUCTS[parsed.estState.product]) {
+          estState = { ...estState, ...parsed.estState };
+        }
+        if (parsed.form) {
+          document.getElementById("q-name").value = parsed.form.name || "";
+          document.getElementById("q-company").value = parsed.form.company || "";
+          document.getElementById("q-phone").value = parsed.form.phone || "";
+          if (parsed.form.artwork) document.getElementById("q-artwork").value = parsed.form.artwork;
+          document.getElementById("q-specs").value = parsed.form.specs || "";
+        }
+      } catch (e) {}
+    }
+
+    function clearFormDraft() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ estState, form: {} }));
+      } catch (e) {}
+    }
+
+    /* Bottom Nav Smooth Jump & Active Tracking */
+    function jumpTo(sectionId, btn) {
+      const el = document.getElementById(sectionId);
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+      if (btn) {
+        document.querySelectorAll(".bnav-item").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      }
+    }
+
+    function initScrollSpy() {
+      const ids = ["products", "estimator", "guide", "contact"];
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            document.querySelectorAll(".bnav-item").forEach(b => {
+              b.classList.toggle("active", b.dataset.target === entry.target.id);
+            });
+          }
+        });
+      }, { rootMargin: "-30% 0px -55% 0px" });
+
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) observer.observe(el);
+      });
     }
 
     applyConfig();
+    loadDraft();
     renderProducts();
+    syncEstimatorPills();
     calculateEstimate();
+    initScrollSpy();
   </script>
 </body>
 </html>
